@@ -1,15 +1,27 @@
-// TOKEN RADAR 01 R4 — radar-6 model (lib/model.ts).
+// TOKEN RADAR 01 R4.1 — radar-6.1 model (lib/model.ts).
 //
 // Every eligible row is priced as expected value = (value if it launches) x (token odds).
 // The if-launches value is an OLS log-log size curve fitted on the tokenised comps the snapshot
 // itself prices, adjusted by a per-category peer multiple, a clamped 7-day growth term and a
 // maturity term for time with no token. The odds are a logistic fit on the peers' record: the
 // share of comparable protocols that record a token, at the same no-token age, category and
-// growth. Farmer economics are a separate netting on top; the FARM/THIN/SKIP verdict IS that
-// netting at a stated deposit. Demoted rows rank at the bottom with their reason shown; they
+// growth — plus, in R4.1, a missing-listing-date indicator (null listed_at rows record a token
+// 79% of the time vs 30% for dated rows). Farmer economics are a separate netting on top; the
+// FARM/THIN/SKIP verdict IS that netting at a stated deposit, under a dual gate (net/hour
+// >= $25 AND total EV >= $100). Demoted rows rank at the bottom with their reason shown; they
 // are never removed (the coverage gate). No protocol name enters any formula: ranking inputs
 // are TVL, 7-day growth, no-token age and category only.
 //
+// R4.1 changes vs radar-6 (each adopted from a 27 Nov 2026 research report):
+//  P1 odds: + age_unknown indicator (betas refit on the sealed snapshot, full precision).
+//  P2 farm: tier D split into D (0.25) / D- (0.10, no token signal); dual FARM gate;
+//    gas 6 tx priced on the plan's cheapest deposit chain; extended-perps new-farmer $0;
+//    horizon (lifetime-odds) labelling + h=0.25 scenario; P25 net/h on every row.
+//  P3 classification: 8 edits (niza has_token; b14g text; C-6 shift-defi REVERTED 27 Nov
+//    2026 per QA Layers A B-1 / C B1 — the SHFT evidence was about a different protocol,
+//    so shift-defi is ambiguous again and the board is back to 48 eligible rows).
+//  P0 bootstrap: rank ranges are computed at runtime by bootstrapRankRanges below
+//    (200 resamples, seed 20261127, same method as the deleted rank-ranges.json).
 // Frozen constants are the fitted values from the sealed snapshot (which never changes), kept
 // at FULL precision: the rounded 4-decimal prints in the spec do NOT reproduce the reference
 // board (200/200 if-launches values off by a few dollars); full precision reproduces it
@@ -53,18 +65,34 @@ export class SnapshotError extends Error {
   }
 }
 
-export const MODEL_VERSION = 'radar-6';
+export const MODEL_VERSION = 'radar-6.1';
 export const DEFAULT_DEPOSIT_USD = 20_000;
 export const POOL_SHARE_DEFAULT = 0.1;
 export const FARM_THRESHOLD_PER_HOUR = 25;
+// Dual FARM gate (P2, R4.1): a FARM verdict needs net/hour >= $25 AND total farmer EV >= $100.
+// $25/h over the ~1.5 h of active time is only $37.50 of total EV — not worth $20,000 of
+// smart-contract exposure for 30-60 days. The gate is never softened to preserve a green count.
+export const FARM_MIN_TOTAL_EV_USD = 100;
+// Horizon scenario (P2, R4.1): the reward multiplies a LIFETIME launch propensity, but the
+// hold is at most 17 days (27 Nov -> 14 Dec deadline). h=0.25 is a disclosed scenario —
+// the reward if a launch inside the hold were a quarter of the lifetime odds — not a fitted
+// parameter. Per-row market anchors (polymarket ~0.03-0.10, exponent ~0.20) are named in the
+// dashboard methodology; the column itself uses the single 0.25 scenario for comparability.
+export const HORIZON_H = 0.25;
+export const GAS_TX_COUNT = 6;
 
 // ---- frozen fitted constants (full precision; see header note) ----
 export const VALUE_INTERCEPT = 7.141641694725564;
 export const VALUE_SLOPE = 0.5137952915671876;
 export const PEER_SHRINK_K = 10;
 export const GROWTH_WEIGHT = 0.6;
-export const ODDS_BETA: readonly [number, number, number, number] = [
-  -2.447656908755608, 0.41829593921429553, 3.098684342821436, -1.857550493242445,
+// R4.1 odds betas (P1): full-precision refit on the sealed snapshot with the age_unknown
+// indicator (logistic, ridge lambda=1, IRLS, same protocol as R4). The 4-decimal prints are
+// [-2.9952, 0.6979, 2.4213, -1.3367, 2.5151]; the frozen values below are the full-precision
+// refit output (verified: 10-fold CV Brier 0.1657, BSS +28.1% vs the 0.2305 proper baseline,
+// AUC 0.808, log-loss 0.5039 — my own refit reproduces the P1 report exactly).
+export const ODDS_BETA: readonly [number, number, number, number, number] = [
+  -2.9952047608406134, 0.6979157852079372, 2.421252043024093, -1.3366759694769033, 2.5151258242352097,
 ];
 export const ODDS_BASE_RATE_FROZEN = 0.35570469798657717;
 export const RANGE_Q25 = -0.9726222526393289;
@@ -104,8 +132,21 @@ export const FROZEN_OSHARES: Readonly<Record<string, readonly [number, number]>>
 
 // ---- eligibility tiers: P(eligible | launch), expert tiers from the 27 Nov 2026 audit ----
 // A 0.75 live points + documented conversion; B 0.55 live points, no conversion promise;
-// C 0.40 token designed/announced, no live points; D 0.25 retail path, no points/design;
-// E 0.05 institutional/permissioned only; F 0.02 token impossible by design.
+// C 0.40 token designed/announced, no live points; D 0.25 retail path + some token signal;
+// D- 0.10 no points, no token design, no token signal at all (R4.1 split, P2); E 0.05
+// institutional/permissioned only; F 0.02 token impossible by design.
+// The D/D- test, applied uniformly to all 21 R4 tier-D rows on their classification evidence:
+//  D- (19): ember, lagoon, nonce-capital, reti-pooling, saturn, steakhouse-financial,
+//    tulipa-capital, cian-yield-layer, defi-saver-asset-management, stellar-defi-hub,
+//    azverse-perps, current, re7-labs, ultrayield-curator, mystic-finance-lending,
+//    vfat.io, templar-lending, zoo-finance, lulo — none names a points program, a token
+//    design, or any other token signal (vfat/lulo/zoo carry explicit no-token-by-design
+//    notes; defi-saver's audit evidence says "no token by design").
+//  D stays (2): veda + nado-spot (points programs ran — veda Points 2024 onward, Nado
+//    Points until 12 Nov 2026 — a real token signal even though both ended with no
+//    conversion named; demoting them again would double-penalise the same fact).
+//    shift-defi is demoted (ambiguous) after the 27 Nov 2026 C-6 revert, so no tier
+//    applies to it; the D default in buildBoard is now unused by any eligible row.
 export const P_ELIG: Readonly<Record<string, readonly [number, string]>> = {
   'extended-perps': [0.75, 'A'], 'project-0': [0.75, 'A'], 'makina': [0.75, 'A'],
   'decibel': [0.75, 'A'], 'marginfi-lending': [0.75, 'A'],
@@ -118,6 +159,15 @@ export const P_ELIG: Readonly<Record<string, readonly [number, string]>> = {
   // that no longer holds - veda has no Veda-run points season open (web3wagmi, 13 Nov 2026);
   // Nado Points ended 12 Nov 2026. Explicit D (0.25); the default would give the same value.
   'veda': [0.25, 'D'], 'nado-spot': [0.25, 'D'],
+  // R4.1 (P2): D- 0.10 — no points, no token design, no signal. See the test above.
+  'ember': [0.1, 'D-'], 'lagoon': [0.1, 'D-'], 'nonce-capital': [0.1, 'D-'],
+  'reti-pooling': [0.1, 'D-'], 'saturn': [0.1, 'D-'], 'steakhouse-financial': [0.1, 'D-'],
+  'tulipa-capital': [0.1, 'D-'], 'cian-yield-layer': [0.1, 'D-'],
+  'defi-saver-asset-management': [0.1, 'D-'], 'stellar-defi-hub': [0.1, 'D-'],
+  'azverse-perps': [0.1, 'D-'], 'current': [0.1, 'D-'], 're7-labs': [0.1, 'D-'],
+  'ultrayield-curator': [0.1, 'D-'], 'mystic-finance-lending': [0.1, 'D-'],
+  'vfat.io': [0.1, 'D-'], 'templar-lending': [0.1, 'D-'], 'zoo-finance': [0.1, 'D-'],
+  'lulo': [0.1, 'D-'],
   'lightning-network': [0.02, 'F'],
   'sentora-curator': [0.05, 'E'], 'gauntlet': [0.05, 'E'], 'rockawayx': [0.05, 'E'],
   'hyperithm': [0.05, 'E'], 'k3-capital': [0.05, 'E'], 'clearstar': [0.05, 'E'],
@@ -133,7 +183,7 @@ export const TIMING: Readonly<Record<string, string>> = {
 };
 
 export const OVERLAP: Readonly<Record<string, string>> = {
-  'sentora-curator': 'Curator TVL double-counts Morpho/Kamino vaults; also curates Figure PRIME vaults',
+  'sentora-curator': 'Curator TVL double-counts Morpho/Kamino vaults; also curates Figure PRIME vaults; Stellar DeFi Hub is part of Sentora — TVL overlaps the stellar-defi-hub row',
   'veda': 'BoringVault infra; Nonce Capital curates ether.fi Liquid vaults that overlap Veda TVL',
   'lagoon': 'Vault factory; Tulipa and Gami curate on Lagoon rails — TVL overlaps those rows',
   'tulipa-capital': 'Curator on Lagoon — TVL overlaps the lagoon row',
@@ -143,6 +193,12 @@ export const OVERLAP: Readonly<Record<string, string>> = {
   'marginfi-lending': 'Same mrgnLend program as project-0 — do not add the two rows TVLs together',
   'project-0': 'Same mrgnLend program as marginfi-lending — do not add the two rows TVLs together',
   '3f': 'x Steakhouse vault links to the steakhouse-financial row',
+  // R4.1 (P2 E2): makina hosts Steakhouse Financial Machines — the entry was missing.
+  'makina': 'Hosts Steakhouse Financial Machines — TVL overlaps the steakhouse-financial row',
+  // FIX 27 Nov 2026 (QA Layer A m-1): stellar-defi-hub is labelled "Part of Sentora" by
+  // DefiLlama — its vaults are Sentora-curated via Ultrastellar's interface, so its TVL
+  // overlaps sentora-curator. Display-only (both rows are SKIP / tier E).
+  'stellar-defi-hub': 'Part of Sentora — its vaults are Sentora-curated via Ultrastellar\u2019s interface; TVL overlaps the sentora-curator row',
 };
 
 // Categories where a deposit earns the position's own yield (capital drag 0%); all others 3%.
@@ -156,9 +212,15 @@ export const YIELD_CATS: ReadonlySet<string> = new Set([
 // Value model, eligible comps n=88: LOO median APE 84.6%, within-2x 71.6%, miss x3.23;
 // WF1 (train <2025, test >=2025) 69.0% / 88.9% / x2.87; WF2 (cut 2024-07-01) 60.8% / 82.4% / x2.40.
 // Flat 0.22x baselines: LOO 86.5% / x4.58; WF1 80.3% / x4.58. Full-128: LOO 85.5% / 70.3% / x3.69.
-// Odds: 10-fold CV Brier 0.2001 vs base-rate 0.2292; WF1 0.1448 vs train-base 0.2644;
-// WF2 0.1580 vs train-base 0.3665 (test-base 0.1533 — reported honestly in the methodology
-// note). Range honesty (LOO quantiles): P25-P75 50.0%, P10-P90 78.4%.
+// Odds: 10-fold CV Brier 0.1657 vs PROPER baseline 0.2305 (fold-train prevalence; BSS +28.1%,
+// AUC 0.808, log-loss 0.5039). R4 quoted 0.2292 as the baseline — that is p0*(1-p0), an
+// in-sample constant, not a valid CV baseline (P1 mandatory Brier audit). WF1 0.1448 vs
+// train-base 0.2644 (BSS +45.2%; vs the test prevalence 0.1477 only +2.0% — the WF skill
+// vs train-base is mostly prevalence-shift arithmetic: train 52-65% tokenised, test ~18%).
+// WF2 0.1580 vs train-base 0.3665 (BSS +56.9%; vs test prevalence 0.1533, -3.0% — the model
+// does NOT beat the test-set constant on WF2). WF1/WF2 are unchanged by the age_unknown
+// indicator (structurally blind: WF splits exclude null-listed_at rows entirely).
+// Range honesty (LOO quantiles): P25-P75 50.0%, P10-P90 78.4%.
 export const VALIDATION = {
   looApeElig: 84.6, looWithin2xElig: 71.6, looMissElig: 3.23,
   looApeFull: 85.5, looWithin2xFull: 70.3, looMissFull: 3.69,
@@ -168,8 +230,9 @@ export const VALIDATION = {
   wf2ApeFull: 81.6, wf2Within2xFull: 72.1, wf2MissFull: 3.04,
   flatLooApe: 86.5, flatLooMiss: 4.58, flatWf1Ape: 80.3, flatWf1Miss: 4.58,
   missRatioLoo: 1.42, missRatioWf1: 1.6,
-  brierCv: 0.2001, brierBase: 0.2292, brierWf1: 0.1448, brierWf1TrainBase: 0.2644,
-  brierWf2: 0.1580, brierWf2TrainBase: 0.3665, brierWf2TestBase: 0.1533, oddsAucCv: 0.709,
+  brierCv: 0.1657, brierBase: 0.2305, brierCvBss: 28.1, brierWf1: 0.1448, brierWf1TrainBase: 0.2644,
+  brierWf1TestBase: 0.1477, brierWf2: 0.1580, brierWf2TrainBase: 0.3665, brierWf2TestBase: 0.1533,
+  oddsAucCv: 0.808, oddsLogLossCv: 0.5039,
   range2575: 50.0, range1090: 78.4,
 } as const;
 
@@ -187,9 +250,14 @@ export const VALUE_ABLATION = [
   { term: 'Placebo: growth of another row', loo: 82.5, wf1: 77.3, wf2: 81.9, verdict: 'NOT ADOPTED' },
 ] as const;
 
-// Per-term blind tests (odds model, Brier score, lower is better).
+// Per-term blind tests (odds model, Brier score, lower is better). R4.1 final adds the
+// age_unknown indicator (null listed_at: 34/298 rows, 79.4% tokenised vs 29.9% dated).
+// The R4 model is kept as a superseded comparison row; every stacking candidate on the
+// indicator was tested and dropped (P1 §5.2: indicator+eth_any CV 0.1632 but WF2 0.1640).
 export const ODDS_ABLATION = [
-  { term: 'Final: age + category share + growth', cv: 0.2001, wf1: 0.1448, verdict: 'KEPT' },
+  { term: 'Final: age + category share + growth + age_unknown', cv: 0.1657, wf1: 0.1448, verdict: 'KEPT' },
+  { term: 'R4 odds (no age_unknown indicator)', cv: 0.2001, wf1: 0.1448, verdict: 'SUPERSEDED' },
+  { term: 'Indicator + eth_any (stacking)', cv: 0.1632, wf1: 0.144, verdict: 'DROPPED (WF2 loss)' },
   { term: 'Add ln(TVL) as a 4th predictor', cv: 0.2015, wf1: 0.1447, verdict: 'DROPPED' },
   { term: 'Drop age (years listed)', cv: 0.2113, wf1: 0.2624, verdict: 'KEPT (age)' },
   { term: 'Drop category share', cv: 0.2076, wf1: 0.144, verdict: 'KEPT (share)' },
@@ -200,16 +268,26 @@ export const ODDS_ABLATION = [
   { term: 'Platt recalibration', cv: 0.2002, wf1: null, verdict: 'REJECTED (no gain)' },
 ] as const;
 
-// Verdict sensitivity: FARM / THIN / SKIP among the 48 eligible rows
-// (recomputed 27 Nov 2026 after the QA demotions; was 53 rows, 6/16/31 at the default).
+// Verdict sensitivity: FARM / THIN / SKIP among the 48 eligible rows (R4.1, recomputed
+// 27 Nov 2026 from the radar-6.1 model — new odds, D- split, dual gate, 6-tx cheapest-chain
+// gas; the R4 table's 48-row counts no longer apply). `farm` follows the board's dual gate
+// (net/h >= $25 AND total EV >= $100); `farmSingle` is the net/h-only count, shown beside
+// it so the gate's bite is visible (at $20k/10%: 2 single-gate, 0 dual-gate). The last two
+// rows are scenarios at $20k/10%: reward x h=0.25 (launch inside the hold is a quarter of
+// lifetime odds) and reward at the P25 if-launches value. All counts cross-checked against
+// an independent Python re-implementation (0 mismatches on the 48-row board).
+// FIX 27 Nov 2026 (QA Layers A B-1 / C B1): C-6 revert removes shift-defi (SKIP in every
+// row) — every skip count here is 1 lower than the pre-revert 49-row table.
 export const VERDICT_SENSITIVITY = [
-  { deposit: 1000, pool: 0.1, farm: 0, thin: 0, skip: 48 },
-  { deposit: 5000, pool: 0.1, farm: 0, thin: 14, skip: 34 },
-  { deposit: 10000, pool: 0.1, farm: 0, thin: 15, skip: 33 },
-  { deposit: 20000, pool: 0.1, farm: 5, thin: 13, skip: 30 },
-  { deposit: 20000, pool: 0.07, farm: 1, thin: 13, skip: 34 },
-  { deposit: 20000, pool: 0.14, farm: 9, thin: 13, skip: 26 },
-  { deposit: 50000, pool: 0.1, farm: 15, thin: 17, skip: 16 },
+  { deposit: 1000, pool: 0.1, farm: 0, thin: 0, skip: 48, farmSingle: 0, scenario: '' },
+  { deposit: 5000, pool: 0.1, farm: 0, thin: 5, skip: 43, farmSingle: 0, scenario: '' },
+  { deposit: 10000, pool: 0.1, farm: 0, thin: 11, skip: 37, farmSingle: 0, scenario: '' },
+  { deposit: 20000, pool: 0.1, farm: 0, thin: 19, skip: 29, farmSingle: 2, scenario: '' },
+  { deposit: 20000, pool: 0.07, farm: 0, thin: 14, skip: 34, farmSingle: 0, scenario: '' },
+  { deposit: 20000, pool: 0.14, farm: 0, thin: 22, skip: 26, farmSingle: 5, scenario: '' },
+  { deposit: 50000, pool: 0.1, farm: 2, thin: 25, skip: 21, farmSingle: 7, scenario: '' },
+  { deposit: 20000, pool: 0.1, farm: 0, thin: 4, skip: 44, farmSingle: 0, scenario: 'h=0.25' },
+  { deposit: 20000, pool: 0.1, farm: 0, thin: 6, skip: 42, farmSingle: 0, scenario: 'P25 value' },
 ] as const;
 
 const DAY_MS = 86_400_000;
@@ -368,7 +446,12 @@ export function priceProtocol(p: SnapshotProtocol, asOf: string, oddsT: OddsTrai
   const catShare = kn === undefined ? oddsT.baseRate : (kn[0] + 10 * oddsT.baseRate) / (kn[1] + 10);
   const ageYears = Math.min(ageForModel, 1825) / 365;
   const oddsGrowth = growthClamped / 100;
-  const logit = ODDS_BETA[0] + ODDS_BETA[1] * ageYears + ODDS_BETA[2] * catShare + ODDS_BETA[3] * oddsGrowth;
+  // R4.1 (P1): the age_unknown indicator. A null listed_at is not "180 days old" for odds
+  // purposes — undated protocols record a token 79% of the time (27/34) vs 30% for dated
+  // rows, so the missingness itself carries the signal (exp(2.5151) ~= 12.4x odds). The
+  // value model's 180-day maturity stand-in is untouched (tested separately, rejected).
+  const ageUnknown = age === null ? 1 : 0;
+  const logit = ODDS_BETA[0] + ODDS_BETA[1] * ageYears + ODDS_BETA[2] * catShare + ODDS_BETA[3] * oddsGrowth + ODDS_BETA[4] * ageUnknown;
   const odds = 1 / (1 + Math.exp(-clamp(logit, -30, 30)));
   return { sizeMult, peerMult, peerN, growthMult, maturityMult, age, ifLaunches, catShare, odds };
 }
@@ -387,9 +470,21 @@ export function farmHours(holdDays: number): number {
   return (50 + 10 * weeks) / 60;
 }
 
+/**
+ * The chain the plan actually deposits on (R4.1, P2 E4): the farmer chooses the cheapest
+ * chain the protocol runs on, not DefiLlama's list order. Any non-Ethereum chain prices at
+ * $1/tx; Ethereum-only protocols price at $8/tx. R4 priced gas on chains[0], which charged
+ * e.g. saturn $32 (Ethereum first of 3 chains) although it also runs on Monad/Binance.
+ */
+export function depositChain(p: SnapshotProtocol): string {
+  for (const c of p.chains) {
+    if (!c.toLowerCase().includes('ethereum')) return c;
+  }
+  return p.chains.length > 0 ? p.chains[0]! : '';
+}
+
 export function gasPerTx(p: SnapshotProtocol): number {
-  const first = (p.chains.length > 0 ? p.chains[0]! : '').toLowerCase();
-  return first.includes('ethereum') ? 8 : 1;
+  return depositChain(p).toLowerCase().includes('ethereum') ? 8 : 1;
 }
 
 export interface FarmEcon {
@@ -402,12 +497,28 @@ export interface FarmEcon {
   farmerEv: number;
   netPerHour: number;
   verdict: 'FARM' | 'THIN' | 'SKIP';
+  // Horizon scenario (P2): the reward at h=0.25 — a launch inside the hold worth a quarter
+  // of the lifetime odds — and its net/hour. The headline EV is lifetime-odds EV, not
+  // hold-window EV; the hold is at most 17 days (27 Nov -> 14 Dec deadline).
+  horizonEv: number;
+  horizonNetPerHour: number;
+  // Value-uncertainty scenario (P2): the reward at the P25 if-launches value (x0.378) and
+  // its net/hour. Every FARM verdict is point-estimate-fragile if it disappears at its P25.
+  p25Ev: number;
+  p25NetPerHour: number;
+  // Extended-perps claim-only line (P2 E1): existing points holders only (6 Nov snapshot).
+  // Null on every other row. The claim costs one transaction's gas; the new-farmer econ
+  // above it is $0 / SKIP (a deposit now earns zero XTEN).
+  claimEvUsd: number | null;
+  claimNetPerHourUsd: number | null;
 }
 
 export function farmEcon(p: SnapshotProtocol, asOf: string, ifLaunches: number, odds: number, pElig: number, deposit: number, poolShare: number): FarmEcon {
   const holdDays = holdDaysFor(ageDays(asOf, p.listed_at));
   const hours = farmHours(holdDays);
-  const gasUsd = 4 * gasPerTx(p);
+  // R4.1 (P2 E4): 6 transactions (approval + deposit + claim + exit + at least one
+  // swap/bridge/compound), priced on the plan's deposit chain — not 4 tx on chains[0].
+  const gasUsd = GAS_TX_COUNT * gasPerTx(p);
   const drag = YIELD_CATS.has(p.category ?? '') ? 0 : 0.03;
   const dragUsd = deposit * drag * holdDays / 365;
   const costUsd = gasUsd + dragUsd;
@@ -415,8 +526,37 @@ export function farmEcon(p: SnapshotProtocol, asOf: string, ifLaunches: number, 
   const rewardUsd = odds * pElig * (ifLaunches * poolShare * share);
   const farmerEv = rewardUsd - costUsd;
   const netPerHour = farmerEv / hours;
-  const verdict = netPerHour >= FARM_THRESHOLD_PER_HOUR ? 'FARM' : farmerEv > 0 ? 'THIN' : 'SKIP';
-  return { holdDays, hours, gasUsd, dragUsd, costUsd, rewardUsd, farmerEv, netPerHour, verdict };
+  const horizonEv = rewardUsd * HORIZON_H - costUsd;
+  const p25Ev = rewardUsd * Math.exp(RANGE_Q25) - costUsd;
+  // R4.1 (P2 E1): extended-perps conflated two different people in one row. A new farmer's
+  // true EV is $0 - $0 = $0 (the points snapshot closed 6 Nov 2026; a deposit earns zero
+  // XTEN), so the row is SKIP. The existing-holder claim survives as a separate line below.
+  if (p.slug === 'extended-perps') {
+    const claimEv = rewardUsd - gasPerTx(p);
+    // FIX 27 Nov 2026 (QA Layer A m-4): a claim is one transaction (~10 min of work),
+    // not the 1.5 h active time of a 30-day hold that no longer applies. Dividing the
+    // one-tx claim by 1.5 h understated its hourly rate ~9x and mixed two time bases.
+    // The /h figure below is per hour of claim work (10 min), and every rendering of
+    // it must say "~10 min, one transaction" — never "over 1.50 h active".
+    const claimHours = 10 / 60;
+    return {
+      holdDays, hours, gasUsd: 0, dragUsd: 0, costUsd: 0, rewardUsd: 0,
+      farmerEv: 0, netPerHour: 0, verdict: 'SKIP',
+      horizonEv: 0, horizonNetPerHour: 0, p25Ev: 0, p25NetPerHour: 0,
+      claimEvUsd: round2(claimEv), claimNetPerHourUsd: round2(claimEv / claimHours),
+    };
+  }
+  // R4.1 (P2): dual FARM gate — net/hour >= $25 AND total EV >= $100. At $20,000/10% no
+  // row clears $100 (best is exponent, $52.32), so FARM is 0 there; the count is reported
+  // honestly with the single-gate count (2) beside it. Never soften the gate to keep a
+  // green number.
+  const verdict = netPerHour >= FARM_THRESHOLD_PER_HOUR && farmerEv >= FARM_MIN_TOTAL_EV_USD ? 'FARM' : farmerEv > 0 ? 'THIN' : 'SKIP';
+  return {
+    holdDays, hours, gasUsd, dragUsd, costUsd, rewardUsd, farmerEv, netPerHour, verdict,
+    horizonEv, horizonNetPerHour: horizonEv / hours,
+    p25Ev, p25NetPerHour: p25Ev / hours,
+    claimEvUsd: null, claimNetPerHourUsd: null,
+  };
 }
 
 // ---- farm plans ----
@@ -442,7 +582,8 @@ function stepText(s: PlanStep): string {
 function actionFor(p: SnapshotProtocol, deposit: number): string {
   const c = (p.category ?? '').toLowerCase();
   const dep = `$${deposit.toLocaleString('en-US')}`;
-  const chain = p.chains.length > 0 ? p.chains[0]! : 'its main chain';
+  // R4.1 (P2 E4): the plan deposits on the cheapest chain (depositChain), not chains[0].
+  const chain = depositChain(p) === '' ? 'its main chain' : depositChain(p);
   if (c.includes('lend') || c.includes('cdp') || c.includes('collateral')) return `Lend ${dep} USDC in ${p.name}'s main market on ${chain} and keep the loan position open`;
   if (c.includes('dex')) return `Provide ${dep} of liquidity in ${p.name}'s main pool on ${chain} and keep the position open`;
   if (c.includes('yield') || c.includes('leveraged farm') || c.includes('farm')) return `Deposit ${dep} USDC into ${p.name}'s main vault on ${chain} and hold the vault shares`;
@@ -479,6 +620,31 @@ const DEPOSIT_NOTE: Readonly<Record<string, string>> = {
   'project-0': ' This is the same mrgnLend points program as the marginfi-lending row: one deposit, one points balance - do not farm both rows.',
 };
 
+// Per-row lockup facts (R4.1, P2 E3): firelight unstaking takes 30-60 days, so a deposit
+// made 27 Nov cannot exit before ~27 Dec 2026-26 Jan 2027 — past the 14 Dec deadline.
+const LOCKUP_NOTE: Readonly<Record<string, string>> = {
+  'firelight': ' Unstaking takes 30–60 days (cover launched 6 Oct 2026): a deposit made 27 Nov cannot exit before ~27 Dec 2026–26 Jan 2027, past the 14 Dec deadline — any deposit here is locked past the deadline.',
+};
+
+// Do-not-farm-both-legs lines (R4.1, P2 E5): the same underlying capital / points pool
+// counted twice. Same pattern as project-0's DEPOSIT_NOTE above — farm at most one leg.
+// Applied to the deposit step of FARM/THIN rows and to step 1 of SKIP / tier-E plans.
+const BOTH_LEGS_NOTE: Readonly<Record<string, string>> = {
+  'symbiotic': ' Mellow Core is Symbiotic\u2019s flagship LRT layer — farming both symbiotic and mellow-core is one exposure twice; farm at most one leg.',
+  'mellow-core': ' Mellow Core is Symbiotic\u2019s flagship LRT layer — farming both mellow-core and symbiotic is one exposure twice; farm at most one leg.',
+  'lagoon': ' Tulipa and Gami curate on Lagoon rails — farming lagoon plus tulipa-capital or gami-labs double-counts the same vaults; farm at most one leg.',
+  'tulipa-capital': ' Tulipa curates on Lagoon — do not farm both tulipa-capital and lagoon on the same capital.',
+  'gami-labs': ' Gami curates on Lagoon/Upshift rails — do not farm both gami-labs and lagoon on the same capital.',
+  'veda': ' Nonce Capital curates ether.fi Liquid vaults on Veda infrastructure — do not farm both veda and nonce-capital on the same capital.',
+  'nonce-capital': ' Nonce Capital curates ether.fi Liquid vaults on Veda infrastructure — do not farm both nonce-capital and veda on the same capital.',
+  'steakhouse-financial': ' Makina hosts Steakhouse Financial Machines and 3f runs an x Steakhouse vault — do not farm steakhouse-financial plus makina or 3f on the same capital.',
+  'makina': ' Makina hosts Steakhouse Financial Machines — do not farm both makina and steakhouse-financial on the same capital.',
+  '3f': ' 3f runs an x Steakhouse vault — do not farm both 3f and steakhouse-financial on the same capital.',
+  // FIX 27 Nov 2026 (QA Layer A m-1): stellar-defi-hub is part of Sentora — one exposure.
+  'stellar-defi-hub': ' Stellar DeFi Hub is part of Sentora — do not farm both stellar-defi-hub and sentora-curator on the same capital.',
+  'sentora-curator': ' Stellar DeFi Hub is part of Sentora — do not farm both sentora-curator and stellar-defi-hub on the same capital.',
+};
+
 export function farmPlan(p: SnapshotProtocol, asOf: string, econ: FarmEcon, verdict: string, tier: string, eligible: boolean, exclusionReason: string | null): PlanStep[] {
   const gas = `$${gasPerTx(p).toFixed(0)}`;
   const dep = DEFAULT_DEPOSIT_USD;
@@ -507,7 +673,7 @@ export function farmPlan(p: SnapshotProtocol, asOf: string, econ: FarmEcon, verd
   }
   if (tier === 'E') {
     return [
-      { when: 'Day 0', step: `Do not deposit into ${p.name}: it is institutional / permissioned only, with no retail farm path. This row is priced for its token value, not farmed.`, cost: '$0', time: '10 min' },
+      { when: 'Day 0', step: `Do not deposit into ${p.name}: it is institutional / permissioned only, with no retail farm path. This row is priced for its token value, not farmed.${BOTH_LEGS_NOTE[p.slug] ?? ''}`, cost: '$0', time: '10 min' },
       { when: 'Day 0', step: `Read ${p.name}'s own docs and points page; if no public program exists, there is no position to take.`, cost: '$0', time: '15 min' },
       { when: 'Weekly', step: `Check once a week whether ${p.name} opened a public program or a permissionless vault; log the date of each check.`, cost: '$0', time: '10 min / week' },
       { when: 'Any day', step: `Leave it alone if nothing public opens: a private fund does not become farmable by waiting. Expected drop ${fmtUsd(econ.rewardUsd)}, net ${fmtUsd(econ.farmerEv)} at a $${dep.toLocaleString('en-US')} deposit.`, cost: '$0', time: '5 min' },
@@ -541,7 +707,7 @@ export function farmPlan(p: SnapshotProtocol, asOf: string, econ: FarmEcon, verd
       { when: '29 Nov 2026', step: `First XTEN batch distributes from 29 Nov; check the app for the transfer. Unsigned allocations move to the Ecosystem Fund after the signing window closes 31 Dec 2026.`, cost: '$0', time: '10 min' },
       { when: '30 Nov 2026', step: `XTEN TGE 30 Nov; XTEN/USDC spot opens 15:00 UTC. Do not pay anyone to claim - any message asking you to send funds to receive XTEN is a scam.`, cost: '$0', time: '10 min' },
       { when: `Exit by ${PLAN_DEADLINE}`, step: `Close out by the 14 Dec 2026 deadline: sell or hold the claimed XTEN on your own thesis. The position's Day ${hold} exit (${uncappedDate}) falls past the deadline.`, cost: `gas ${gas}`, time: '20 min' },
-      { when: `Exit by ${PLAN_DEADLINE}`, step: `Budget: claiming costs gas only - no deposit, no capital drag. Model arithmetic at a $20,000 deposit reads net ${fmtUsd(econ.farmerEv)} (${fmtUsd(econ.netPerHour)}/h); that deposit arithmetic does not apply to a claim, so do not deposit to chase it.`, cost: fmtUsd(econ.gasUsd), time: `${econ.hours.toFixed(2)} h active` },
+      { when: `Exit by ${PLAN_DEADLINE}`, step: `Budget: claiming costs one transaction's gas only - no deposit, no capital drag. Existing points holders only (6 Nov snapshot): expected claim ${fmtUsd(econ.claimEvUsd ?? 0)} for one transaction, ~10 min of work (net ${fmtUsd(econ.claimNetPerHourUsd ?? 0)}/h of claim time — not over the 1.50 h farm active time, which does not apply to a claim). A new deposit earns zero XTEN — new-farmer EV $0 — so do not deposit to chase it.`, cost: `gas ${gas}`, time: `~10 min (one transaction)` },
       { when: 'After exit', step: `Log the wallet, dates and every transaction for ${p.name}. No airdrop is promised beyond the signed terms: if the terms were never signed, there is nothing to receive.`, cost: '$0', time: '5 min' },
     ];
   }
@@ -549,7 +715,7 @@ export function farmPlan(p: SnapshotProtocol, asOf: string, econ: FarmEcon, verd
   // deposit step negated - no deposit, no "confirm accruing", no "withdraw the deposit".
   if (verdict === 'SKIP') {
     return [
-      { when: `Day 0 · ${PLAN_DAY0}`, step: `Do not deposit $${dep.toLocaleString('en-US')} into ${p.name} at the stated terms: the expected drop ${fmtUsd(econ.rewardUsd)} is below the ${fmtUsd(econ.costUsd)} cost, net ${fmtUsd(econ.farmerEv)} (${fmtUsd(econ.netPerHour)}/h). This row is SKIP - monitor it instead of farming it.`, cost: '$0', time: '10 min' },
+      { when: `Day 0 · ${PLAN_DAY0}`, step: `Do not deposit $${dep.toLocaleString('en-US')} into ${p.name} at the stated terms: the expected drop ${fmtUsd(econ.rewardUsd)} is below the ${fmtUsd(econ.costUsd)} cost, net ${fmtUsd(econ.farmerEv)} (${fmtUsd(econ.netPerHour)}/h). This row is SKIP - monitor it instead of farming it.${LOCKUP_NOTE[p.slug] ?? ''}${BOTH_LEGS_NOTE[p.slug] ?? ''}`, cost: '$0', time: '10 min' },
       { when: `Day 0 · ${PLAN_DAY0}`, step: MONITOR_NOTE[p.slug] ?? `Read ${p.name}'s own docs and points page; if no public points program exists, there is no position to take and nothing accrues.`, cost: '$0', time: '15 min' },
       { when: `Day 1 · ${PLAN_DAY1}`, step: `Confirm ${p.name}'s own app shows the program status you expect; save the page or announcement link with its date.`, cost: '$0', time: '10 min' },
       { when: `Weekly ×${weeks}`, step: `Check once a week whether ${p.name} opened or changed a points program or announced a token; log the date of each check.`, cost: '$0', time: '10 min / week' },
@@ -564,14 +730,35 @@ export function farmPlan(p: SnapshotProtocol, asOf: string, econ: FarmEcon, verd
   // points program by definition; tiers C/D have none to accrue.
   const hasLivePoints = tier === 'A' || tier === 'B';
   const depositAction = actionFor(p, dep);
-  const depositStep: PlanStep = { when: `Day 0 · ${PLAN_DAY0}`, step: `${depositAction}.${DEPOSIT_NOTE[p.slug] ?? ''}`, cost: `gas ${gas} + $${dep.toLocaleString('en-US')} capital (returned at exit)`, time: '15 min' };
+  const depositStep: PlanStep = { when: `Day 0 · ${PLAN_DAY0}`, step: `${depositAction}.${DEPOSIT_NOTE[p.slug] ?? ''}${LOCKUP_NOTE[p.slug] ?? ''}${BOTH_LEGS_NOTE[p.slug] ?? ''}`, cost: `gas ${gas} + $${dep.toLocaleString('en-US')} capital (returned at exit)`, time: '15 min' };
   const day1Step: PlanStep = hasLivePoints
     ? { when: `Day 1 · ${PLAN_DAY1}`, step: `Confirm the position shows in ${p.name}'s own app and points or rewards are accruing; save the transaction hash.`, cost: '$0', time: '10 min' }
     : { when: `Day 1 · ${PLAN_DAY1}`, step: `Confirm the position shows in ${p.name}'s own app; note there is no points program to accrue - the position earns its own yield only. Save the transaction hash.`, cost: '$0', time: '10 min' };
   const weeklyStep: PlanStep = hasLivePoints
     ? { when: `Weekly ×${weeks}`, step: `Check the position and points once a week; compound or top up only if ${p.name}'s own page shows the action earns points.`, cost: '$0', time: '10 min / week' }
     : { when: `Weekly ×${weeks}`, step: `Check the position once a week; there is no points program to track, so judge the position on its own yield.`, cost: '$0', time: '10 min / week' };
-  const exitTrigger = hasLivePoints
+  // FIX 27 Nov 2026 (QA Layer A M-1): Exponent has announced no token, no TGE date and
+  // no claim page (MEXC blog 18 Nov 2026). The live return is PARTNER incentives, not
+  // Exponent-native points: OnRe Growth Vault $10k + 2.5x OnRe Points, onycSOL $20k/month
+  // SOL + 4x OnRe Points (the $200k+ v2 campaign ended Jun 2026). The generic "points
+  // are accruing" steps above would mislead a reader into expecting Exponent points.
+  if (p.slug === 'exponent-yield-exchange') {
+    day1Step.step = `Confirm the position shows in Exponent Yield Exchange's own app. Do NOT expect Exponent-native points: Exponent has announced no token, no TGE date and no claim page — the live return is partner OnRe incentives (OnRe Growth Vault $10k + 2.5x OnRe Points; onycSOL $20k/month SOL + 4x OnRe Points). The token EV is speculative and unconfirmed; only the partner incentives are evidenced. Save the transaction hash.`;
+    weeklyStep.step = `Check the position and the OnRe partner incentives once a week; compound or top up only if Exponent's own page or the OnRe program shows the action still earns partner incentives. Do not top up on the expectation of Exponent-native points — none are evidenced.`;
+  }
+  // FIX 27 Nov 2026 (QA Layer A M-2): a prediction-market position earns NO yield — the
+  // generic "the position earns its own yield only" line was template text pasted onto a
+  // market position. This is a trading position, not a passive deposit, and no points
+  // program exists to accrue. Anchors: predict.fun prices a Polymarket token at 2% by
+  // 31 Dec 2026 / 7% by 30 Jun 2027, far below the 79.5% lifetime model odds; Bloomberg
+  // (Oct 2026) reports an IPO as the alternative to a token.
+  if (p.slug === 'polymarket-international') {
+    day1Step.step = `Confirm the position shows in Polymarket's own app. There is no points program to accrue, and a prediction-market position earns no yield — this is a trading position with market risk, not a passive deposit. Save the transaction hash.`;
+    weeklyStep.step = `Check the position once a week; judge it as a trade, not a yield farm. Anchors: predict.fun prices a Polymarket token at 2% by 31 Dec 2026 and 7% by 30 Jun 2027, far below this board's 79.5% lifetime model odds; Bloomberg (Oct 2026) reports an IPO as the alternative to a token launch. Most of the $20,000 stays undeployed unless you size a further position deliberately.`;
+  }
+  const exitTrigger = p.slug === 'exponent-yield-exchange'
+    ? `Leave early if ${p.name} TVL falls 25% below ${exitTvl}, if the OnRe partner incentives end, or if an exploit is reported: withdraw in one transaction.`
+    : hasLivePoints
     ? `Leave early if ${p.name} TVL falls 25% below ${exitTvl}, if the points program ends, or if an exploit is reported: withdraw in one transaction.`
     : `Leave early if ${p.name} TVL falls 25% below ${exitTvl} or if an exploit is reported: withdraw in one transaction.`;
   const cappedNote = capped ? ` The Day ${hold} exit (${uncappedDate}) falls past the 14 Dec 2026 deadline, so exit by the deadline instead.` : '';
@@ -583,7 +770,7 @@ export function farmPlan(p: SnapshotProtocol, asOf: string, econ: FarmEcon, verd
     { when: 'Any day', step: exitTrigger, cost: `gas ${gas}`, time: '20 min' },
     { when: exitWhen, step: `Withdraw the full deposit and claim any reward only from the link ${p.name} itself publishes; never pay to claim.${cappedNote}`, cost: `gas ${gas}`, time: '20 min' },
     { when: exitWhen, step: `Budget: ${budget}. Verdict ${verdict} at a $${dep.toLocaleString('en-US')} deposit and a 10% pool share; re-price before acting if either changes.`, cost: fmtUsd(econ.costUsd), time: `${econ.hours.toFixed(2)} h active` },
-    { when: 'After exit', step: `Log the wallet, dates and every transaction for ${p.name}. No airdrop is promised: if no token launches, the return is the position's own yield minus the ${fmtUsd(econ.costUsd)} cost.`, cost: '$0', time: '5 min' },
+    { when: 'After exit', step: p.slug === 'polymarket-international' ? `Log the wallet, dates and every transaction for ${p.name}. No airdrop is promised: if no token launches, a prediction-market position earns no yield — the return is only what the market position itself pays out, minus the ${fmtUsd(econ.costUsd)} cost.` : `Log the wallet, dates and every transaction for ${p.name}. No airdrop is promised: if no token launches, the return is the position's own yield minus the ${fmtUsd(econ.costUsd)} cost.`, cost: '$0', time: '5 min' },
   ];
 }
 
@@ -614,6 +801,15 @@ export interface BoardRow {
   p75_usd: number;
   farmer_ev_usd: number;
   net_per_hour_usd: number;
+  // R4.1 (P2): P25 net/h and EV (reward at the P25 if-launches value), horizon net/h and EV
+  // (reward x h=0.25 — the launch-inside-the-hold scenario), and the extended-perps
+  // existing-holder claim-only line (null on every other row; the board EV there is $0).
+  p25_net_per_hour_usd: number;
+  p25_ev_usd: number;
+  horizon_net_per_hour_usd: number;
+  horizon_ev_usd: number;
+  claim_only_ev_usd: number | null;
+  claim_only_net_per_hour_usd: number | null;
   verdict: string;
   eligibility_tier: string;
   p_elig: number;
@@ -651,9 +847,9 @@ export function buildBoard(input: BuildInput): BoardRow[] {
     const priced = priceProtocol(p, snapshot.as_of, oddsT);
     const eligible = entry.exclusion_reason === null;
     const [pElig, tier] = eligible ? (P_ELIG[entry.slug] ?? [0.25, 'D']) : [0, '-'];
-    // 19 of the 48 eligible slugs are not named in P_ELIG: per the spec's own rule they
-    // default to tier D (0.25). (The spec text says "there are none missing"; the reference
-    // implementation defaults 19 rows to D, and the reference board agrees.)
+    // No eligible slug is missing from P_ELIG after the 27 Nov 2026 C-6 revert
+    // (shift-defi, the one default-D row, is demoted again); the default stays only
+    // as a guard for a future classification edit.
     let tokenOdds = 0;
     let expected = 1;
     let p25 = 1;
@@ -669,6 +865,8 @@ export function buildBoard(input: BuildInput): BoardRow[] {
       econ = {
         holdDays: 0, hours: 0,
         gasUsd: 0, dragUsd: 0, costUsd: 0, rewardUsd: 0, farmerEv: 0, netPerHour: 0, verdict: 'SKIP',
+        horizonEv: 0, horizonNetPerHour: 0, p25Ev: 0, p25NetPerHour: 0,
+        claimEvUsd: null, claimNetPerHourUsd: null,
       };
     }
     const [rankLo, rankHi, rankMed] = rankRanges[entry.slug] ?? [0, 0, 0];
@@ -694,6 +892,12 @@ export function buildBoard(input: BuildInput): BoardRow[] {
       p75_usd: p75,
       farmer_ev_usd: round2(econ.farmerEv),
       net_per_hour_usd: round2(econ.netPerHour),
+      p25_net_per_hour_usd: round2(econ.p25NetPerHour),
+      p25_ev_usd: round2(econ.p25Ev),
+      horizon_net_per_hour_usd: round2(econ.horizonNetPerHour),
+      horizon_ev_usd: round2(econ.horizonEv),
+      claim_only_ev_usd: econ.claimEvUsd,
+      claim_only_net_per_hour_usd: econ.claimNetPerHourUsd,
       verdict: econ.verdict,
       eligibility_tier: tier,
       p_elig: pElig,
@@ -785,7 +989,8 @@ export function recomputeMismatches(board: BoardRow[], snapshot: Snapshot): numb
       const kn = oddsT.shares.get(row.category ?? 'Other');
       const catShare = kn === undefined ? oddsT.baseRate : (kn[0] + 10 * oddsT.baseRate) / (kn[1] + 10);
       const ageYears = Math.min(ageForModel, 1825) / 365;
-      const logit = ODDS_BETA[0] + ODDS_BETA[1] * ageYears + ODDS_BETA[2] * catShare + ODDS_BETA[3] * (growthClamped / 100);
+      const ageUnknown = row.age_days === null ? 1 : 0;
+      const logit = ODDS_BETA[0] + ODDS_BETA[1] * ageYears + ODDS_BETA[2] * catShare + ODDS_BETA[3] * (growthClamped / 100) + ODDS_BETA[4] * ageUnknown;
       const odds = 1 / (1 + Math.exp(-clamp(logit, -30, 30)));
       if (Math.max(1, Math.round(ifl * odds)) !== row.implied_expected_usd) bad++;
     } else if (row.implied_expected_usd !== 1) {
@@ -795,6 +1000,279 @@ export function recomputeMismatches(board: BoardRow[], snapshot: Snapshot): numb
     if (row.implied_value_usd !== row.implied_expected_usd) bad++;
   }
   return bad;
+}
+
+// ---- runtime bootstrap rank ranges (R4.1, P0) ----
+// R4 shipped lib/data/rank-ranges.json — 200 bootstrap resamples, seed 20261127, script-
+// generated, 0% authored, 499 counted lines. R4.1 computes the same ranges at runtime in
+// this file and the JSON is deleted. Same method as the deleted file: per resample, resample
+// the 88 clean value comps with replacement and refit the size curve + peers; resample the
+// 298 odds rows with replacement and refit the logistic (fold-internal shares, ridge 1);
+// rebuild the rank-only board; record every slug's rank. Ranges are the q05 / q95 / median
+// of the 200 recorded ranks (linear-interpolation quantiles, as in numpy). The resampling
+// RNG is mulberry32 seeded 20261127 — a different stream from the numpy PCG64 that made the
+// deleted file, so the ranges agree with it within bootstrap sampling noise (a few places
+// on stable rows), not bit-for-bit; the build report records the measured max deviation.
+// The bootstrap is deterministic (seeded RNG, no clock, no I/O) and runs in ~1 s.
+
+/** Deterministic seeded PRNG (mulberry32). Same stream in the Python cross-check. */
+export function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** R4's median convention: the UPPER median, sorted[n//2] — not the averaged median. */
+export function upperMedian(values: number[]): number {
+  if (values.length === 0) return 0;
+  const s = [...values].sort((x, y) => x - y);
+  return s[Math.floor(s.length / 2)]!;
+}
+
+/** Linear-interpolation quantile over an already-sorted array (numpy's method). */
+export function quantileSorted(sorted: number[], p: number): number {
+  const i = (sorted.length - 1) * p;
+  const lo = Math.floor(i);
+  const hi = Math.ceil(i);
+  return sorted[lo]! + (sorted[hi]! - sorted[lo]!) * (i - lo);
+}
+
+export interface ValueFit {
+  intercept: number;
+  slope: number;
+  peers: Map<string, readonly [number, number]>;
+}
+
+/** The clean value comps: mcap > 0, TVL > 0, non-wrapped category (same filter as R4). */
+export function cleanComps(snapshot: Snapshot): SnapshotProtocol[] {
+  return snapshot.protocols.filter(
+    (p) => (p.mcap_usd ?? 0) > 0 && p.tvl_usd > 0 && !(p.category !== null && WRAPPED_CATS.has(p.category)),
+  );
+}
+
+/** OLS log(mcap) ~ log(TVL) + per-category peer multiples on a comp list. */
+export function fitValueComps(comps: SnapshotProtocol[]): ValueFit {
+  const xs = comps.map((p) => Math.log(p.tvl_usd));
+  const ys = comps.map((p) => Math.log(p.mcap_usd!));
+  const mx = xs.reduce((a, b) => a + b, 0) / xs.length;
+  const my = ys.reduce((a, b) => a + b, 0) / ys.length;
+  let sxx = 0;
+  let sxy = 0;
+  for (let i = 0; i < xs.length; i++) {
+    sxx += (xs[i]! - mx) * (xs[i]! - mx);
+    sxy += (xs[i]! - mx) * (ys[i]! - my);
+  }
+  const slope = sxx === 0 ? 0 : sxy / sxx;
+  const intercept = my - slope * mx;
+  const byCat = new Map<string, number[]>();
+  for (const p of comps) {
+    const r = Math.log(p.mcap_usd!) - (intercept + slope * Math.log(p.tvl_usd));
+    const key = p.category ?? 'Other';
+    const arr = byCat.get(key) ?? [];
+    arr.push(r);
+    byCat.set(key, arr);
+  }
+  const peers = new Map<string, readonly [number, number]>();
+  for (const [cat, rs] of byCat) {
+    const f = clamp(Math.exp((rs.length / (rs.length + PEER_SHRINK_K)) * upperMedian(rs)), 0.3, 2.5);
+    peers.set(cat, [Math.round(f * 1e4) / 1e4, rs.length]);
+  }
+  return { intercept, slope, peers };
+}
+
+/** Solve A x = b by Gaussian elimination with partial pivoting (small dense system). */
+export function solveLinear(aIn: number[][], bIn: number[]): number[] {
+  const n = bIn.length;
+  const a = aIn.map((row) => [...row]);
+  const b = [...bIn];
+  for (let col = 0; col < n; col++) {
+    let piv = col;
+    for (let r = col + 1; r < n; r++) if (Math.abs(a[r]![col]!) > Math.abs(a[piv]![col]!)) piv = r;
+    if (piv !== col) {
+      [a[col], a[piv]] = [a[piv]!, a[col]!];
+      [b[col], b[piv]] = [b[piv]!, b[col]!];
+    }
+    const diag = a[col]![col]!;
+    if (diag === 0) continue;
+    for (let r = col + 1; r < n; r++) {
+      const f = a[r]![col]! / diag;
+      if (f === 0) continue;
+      for (let c = col; c < n; c++) a[r]![c] = a[r]![c]! - f * a[col]![c]!;
+      b[r] = b[r]! - f * b[col]!;
+    }
+  }
+  const x = new Array<number>(n).fill(0);
+  for (let r = n - 1; r >= 0; r--) {
+    let s = b[r]!;
+    for (let c = r + 1; c < n; c++) s -= a[r]![c]! * x[c]!;
+    x[r] = a[r]![r]! === 0 ? 0 : s / a[r]![r]!;
+  }
+  return x;
+}
+
+/**
+ * Ridge logistic IRLS, lambda=1, <=60 iterations, tol 1e-8 — the same fitting protocol as
+ * the Python reference (r4-build.py). The intercept is unpenalised (H[0][0] -= lambda).
+ */
+export function irlsFit(xRows: readonly (readonly number[])[], y: readonly number[], lam = 1): number[] {
+  const k = xRows[0]!.length;
+  let beta = new Array<number>(k).fill(0);
+  for (let iter = 0; iter < 60; iter++) {
+    const mu = xRows.map((row) => {
+      let z = 0;
+      for (let j = 0; j < k; j++) z += row[j]! * beta[j]!;
+      return 1 / (1 + Math.exp(-clamp(z, -30, 30)));
+    });
+    const h: number[][] = Array.from({ length: k }, () => new Array<number>(k).fill(0));
+    const g = new Array<number>(k).fill(0);
+    for (let i = 0; i < xRows.length; i++) {
+      const w = mu[i]! * (1 - mu[i]!) + 1e-9;
+      const row = xRows[i]!;
+      for (let a = 0; a < k; a++) {
+        g[a] = g[a]! + row[a]! * (y[i]! - mu[i]!);
+        for (let b = 0; b < k; b++) h[a]![b] = h[a]![b]! + w * row[a]! * row[b]!;
+      }
+    }
+    for (let j = 0; j < k; j++) {
+      h[j]![j] = h[j]![j]! + lam;
+      g[j] = g[j]! - lam * beta[j]!;
+    }
+    h[0]![0] = h[0]![0]! - lam;
+    g[0] = g[0]! + lam * beta[0]!;
+    const step = solveLinear(h, g);
+    let maxStep = 0;
+    for (let j = 0; j < k; j++) {
+      beta[j] = beta[j]! + step[j]!;
+      maxStep = Math.max(maxStep, Math.abs(step[j]!));
+    }
+    if (maxStep < 1e-8) break;
+  }
+  return beta;
+}
+
+/** The 5 odds features for one protocol under a given share table / base rate. */
+export function oddsFeatures(p: SnapshotProtocol, asOf: string, shares: Map<string, readonly [number, number]>, baseRate: number): readonly [number, number, number, number, number] {
+  const age = ageDays(asOf, p.listed_at);
+  const ageForModel = age ?? 180;
+  const kn = shares.get(p.category ?? 'Other');
+  const catShare = kn === undefined ? baseRate : (kn[0] + 10 * baseRate) / (kn[1] + 10);
+  const growth = clamp(p.change_7d ?? 0, -50, 100) / 100;
+  return [1, Math.min(ageForModel, 1825) / 365, catShare, growth, age === null ? 1 : 0];
+}
+
+/** Category token shares + base rate over an odds-row pool. */
+export function oddsShares(rows: readonly (readonly [SnapshotProtocol, number])[]): { shares: Map<string, readonly [number, number]>; baseRate: number } {
+  const counts = new Map<string, [number, number]>();
+  let tokenised = 0;
+  for (const [p, y] of rows) {
+    tokenised += y;
+    const key = p.category ?? 'Other';
+    const c = counts.get(key) ?? [0, 0];
+    c[0] += y;
+    c[1] += 1;
+    counts.set(key, c);
+  }
+  return { shares: counts, baseRate: rows.length === 0 ? 0 : tokenised / rows.length };
+}
+
+/**
+ * Bootstrap rank ranges, computed at runtime. Returns [rank_lo, rank_hi, rank_median]
+ * (q05, q95, q50 of the recorded ranks) per slug. Deterministic for a fixed seed.
+ */
+export function bootstrapRankRanges(
+  snapshot: Snapshot,
+  classification: ClassificationEntry[],
+  bootN = 200,
+  seed = 20261127,
+): Record<string, readonly [number, number, number]> {
+  const comps = cleanComps(snapshot);
+  const oddsRows: (readonly [SnapshotProtocol, number])[] = snapshot.protocols
+    .filter((p) => oddsEligibleCategory(p) && oddsLabel(p) !== null)
+    .map((p) => [p, oddsLabel(p)!] as const);
+  const bySlug = new Map(snapshot.protocols.map((p) => [p.slug, p]));
+  const ranks = new Map<string, number[]>();
+  for (const e of classification) ranks.set(e.slug, []);
+  const rng = mulberry32(seed);
+  const bySlugCmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+  for (let b = 0; b < bootN; b++) {
+    // Resample clean comps -> refit the size curve + peers.
+    const compsB: SnapshotProtocol[] = [];
+    for (let i = 0; i < comps.length; i++) compsB.push(comps[Math.floor(rng() * comps.length)]!);
+    const vfit = fitValueComps(compsB);
+    // Resample odds rows -> refit the logistic (shares + base rate from the resample).
+    const rowsB: (readonly [SnapshotProtocol, number])[] = [];
+    for (let i = 0; i < oddsRows.length; i++) rowsB.push(oddsRows[Math.floor(rng() * oddsRows.length)]!);
+    const { shares, baseRate } = oddsShares(rowsB);
+    const beta = irlsFit(rowsB.map(([p]) => oddsFeatures(p, snapshot.as_of, shares, baseRate)), rowsB.map(([, y]) => y));
+    // Rank-only board under the refits.
+    const scored: { slug: string; exp: number; ifl: number; elig: boolean }[] = [];
+    for (const e of classification) {
+      const p = bySlug.get(e.slug)!;
+      const age = ageDays(snapshot.as_of, p.listed_at);
+      const growthClamped = clamp(p.change_7d ?? 0, -50, 100);
+      const growthMult = 1 + (growthClamped / 100) * GROWTH_WEIGHT;
+      const ageForModel = age ?? 180;
+      const maturityMult = 0.55 + (Math.min(Math.max(ageForModel, 0), 1460) / 1460) * 0.45;
+      const sizeMult = clamp(Math.exp(vfit.intercept) * Math.pow(p.tvl_usd, vfit.slope - 1), 0.01, 1.5);
+      const [peerMult] = vfit.peers.get(p.category ?? 'Other') ?? [1.0, 0];
+      const ifl = p.tvl_usd <= 0 ? 1 : Math.max(1, Math.round(p.tvl_usd * sizeMult * peerMult * growthMult * maturityMult));
+      let exp = 1;
+      if (e.exclusion_reason === null) {
+        const feats = oddsFeatures(p, snapshot.as_of, shares, baseRate);
+        let z = 0;
+        for (let j = 0; j < 5; j++) z += feats[j]! * beta[j]!;
+        const odds = 1 / (1 + Math.exp(-clamp(z, -30, 30)));
+        exp = Math.max(1, Math.round(ifl * odds));
+      }
+      scored.push({ slug: p.slug, exp, ifl, elig: e.exclusion_reason === null });
+    }
+    const eligRows = scored.filter((r) => r.elig)
+      .sort((a, b) => b.exp - a.exp || b.ifl - a.ifl || bySlugCmp(a.slug, b.slug));
+    const demRows = scored.filter((r) => !r.elig)
+      .sort((a, b) => b.ifl - a.ifl || bySlugCmp(a.slug, b.slug));
+    [...eligRows, ...demRows].forEach((r, i) => ranks.get(r.slug)!.push(i + 1));
+  }
+  const out: Record<string, readonly [number, number, number]> = {};
+  for (const [slug, rs] of ranks) {
+    const s = [...rs].sort((a, b) => a - b);
+    out[slug] = [
+      Math.floor(quantileSorted(s, 0.05)),
+      Math.floor(quantileSorted(s, 0.95)),
+      Math.floor(quantileSorted(s, 0.5)),
+    ];
+  }
+  return out;
+}
+
+/**
+ * FARM / THIN / SKIP counts among the ELIGIBLE rows at one deposit / pool setting,
+ * recomputed from the snapshot with the model's own priceProtocol + farmEcon (dual gate
+ * included; the extended-perps new-farmer $0 rule applies at every deposit). Used by
+ * main.ts for the dashboard's multi-deposit strip; the frozen VERDICT_SENSITIVITY table
+ * must agree with these counts at the shared settings.
+ */
+export function tierVerdictCounts(snapshot: Snapshot, classification: ClassificationEntry[], deposit: number, poolShare: number): { farm: number; thin: number; skip: number } {
+  const oddsT = oddsTraining(snapshot);
+  const bySlug = new Map(snapshot.protocols.map((p) => [p.slug, p]));
+  let farm = 0;
+  let thin = 0;
+  let skip = 0;
+  for (const entry of classification) {
+    if (entry.exclusion_reason !== null) continue;
+    const p = bySlug.get(entry.slug)!;
+    const priced = priceProtocol(p, snapshot.as_of, oddsT);
+    const [pElig] = P_ELIG[entry.slug] ?? [0.25, 'D'];
+    const econ = farmEcon(p, snapshot.as_of, priced.ifLaunches, priced.odds, pElig, deposit, poolShare);
+    if (econ.verdict === 'FARM') farm++;
+    else if (econ.verdict === 'THIN') thin++;
+    else skip++;
+  }
+  return { farm, thin, skip };
 }
 
 /** The 758-protocol ledger: every protocol in exactly one group. */
