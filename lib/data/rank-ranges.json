@@ -1,0 +1,1002 @@
+{
+ "3f": [
+  33,
+  42,
+  38
+ ],
+ "aegis-yusd": [
+  107,
+  154,
+  134
+ ],
+ "aera-v2": [
+  140,
+  190,
+  161
+ ],
+ "aera-v3": [
+  98,
+  142,
+  113
+ ],
+ "anemoy-capital": [
+  168,
+  198,
+  190
+ ],
+ "apex-omni": [
+  114,
+  162,
+  141
+ ],
+ "arcus-perps": [
+  31,
+  42,
+  37
+ ],
+ "armitage-by-wintermute": [
+  34,
+  43,
+  40
+ ],
+ "arrakis-modular": [
+  11,
+  35,
+  23
+ ],
+ "aster-bridge": [
+  67,
+  72,
+  70
+ ],
+ "avant-aveth": [
+  191,
+  200,
+  198
+ ],
+ "avant-avusd": [
+  122,
+  180,
+  137
+ ],
+ "axis": [
+  98,
+  146,
+  124
+ ],
+ "azverse-perps": [
+  35,
+  45,
+  41
+ ],
+ "b14g": [
+  92,
+  112,
+  102
+ ],
+ "base-bridge": [
+  64,
+  66,
+  64
+ ],
+ "bdex-v3": [
+  105,
+  200,
+  172
+ ],
+ "bigone": [
+  166,
+  181,
+  172
+ ],
+ "binance-bitcoin": [
+  57,
+  59,
+  58
+ ],
+ "binance-staked-eth": [
+  51,
+  52,
+  51
+ ],
+ "binance-staked-sol": [
+  67,
+  72,
+  68
+ ],
+ "bingx": [
+  75,
+  79,
+  77
+ ],
+ "bitfi-basis": [
+  73,
+  92,
+  83
+ ],
+ "bitfinex": [
+  50,
+  50,
+  50
+ ],
+ "bitget": [
+  52,
+  53,
+  52
+ ],
+ "bitget-bgbtc": [
+  120,
+  131,
+  125
+ ],
+ "bitget-sol": [
+  145,
+  167,
+  158
+ ],
+ "bitlayer-ybtc-family": [
+  163,
+  184,
+  175
+ ],
+ "bitrue": [
+  115,
+  126,
+  119
+ ],
+ "bitstamp": [
+  57,
+  59,
+  57
+ ],
+ "bittensor-dtao": [
+  67,
+  137,
+  83
+ ],
+ "bitunix": [
+  81,
+  88,
+  85
+ ],
+ "bitvavo": [
+  85,
+  93,
+  88
+ ],
+ "blofin": [
+  115,
+  128,
+  122
+ ],
+ "bucket-protocol-v2": [
+  187,
+  200,
+  193
+ ],
+ "bybit": [
+  49,
+  49,
+  49
+ ],
+ "bybit-staked-sol": [
+  108,
+  115,
+  111
+ ],
+ "bydfi": [
+  147,
+  165,
+  155
+ ],
+ "byte-exchange": [
+  177,
+  187,
+  182
+ ],
+ "ccip": [
+  66,
+  69,
+  66
+ ],
+ "chiliz-governance-staking": [
+  119,
+  176,
+  150
+ ],
+ "cian-yield-layer": [
+  5,
+  12,
+  8
+ ],
+ "circle-gateway": [
+  144,
+  162,
+  151
+ ],
+ "clearstar": [
+  14,
+  27,
+  19
+ ],
+ "coin8": [
+  141,
+  154,
+  147
+ ],
+ "coinbase-bridge": [
+  54,
+  55,
+  54
+ ],
+ "coinbase-wrapped-staked-eth": [
+  72,
+  79,
+  76
+ ],
+ "coindcx": [
+  113,
+  128,
+  118
+ ],
+ "coinstore": [
+  153,
+  167,
+  161
+ ],
+ "crypto-com": [
+  62,
+  63,
+  63
+ ],
+ "crypto.com-liquid-staking": [
+  155,
+  184,
+  172
+ ],
+ "current": [
+  22,
+  44,
+  33
+ ],
+ "curvance": [
+  9,
+  30,
+  16
+ ],
+ "decibel": [
+  37,
+  46,
+  42
+ ],
+ "defi-saver-asset-management": [
+  9,
+  18,
+  12
+ ],
+ "definity-staked-sol": [
+  193,
+  200,
+  198
+ ],
+ "deribit": [
+  56,
+  58,
+  56
+ ],
+ "dfdv-staked-sol": [
+  97,
+  105,
+  100
+ ],
+ "doppler-finance": [
+  116,
+  125,
+  120
+ ],
+ "drakewell": [
+  136,
+  192,
+  171
+ ],
+ "ember": [
+  10,
+  23,
+  14
+ ],
+ "exponent-yield-exchange": [
+  9,
+  37,
+  19
+ ],
+ "exsat-staking-btc": [
+  101,
+  110,
+  104
+ ],
+ "extended-perps": [
+  10,
+  23,
+  16
+ ],
+ "fassets": [
+  104,
+  115,
+  107
+ ],
+ "felix-vaults": [
+  164,
+  197,
+  186
+ ],
+ "figure-markets-exchange": [
+  100,
+  108,
+  104
+ ],
+ "figure-markets-prime": [
+  87,
+  162,
+  106
+ ],
+ "firelight": [
+  26,
+  34,
+  29
+ ],
+ "flowdesk": [
+  44,
+  47,
+  47
+ ],
+ "flux-finance": [
+  110,
+  196,
+  148
+ ],
+ "forward-industries-sol": [
+  87,
+  96,
+  91
+ ],
+ "function-fbtc": [
+  74,
+  78,
+  75
+ ],
+ "galaxy-curation": [
+  87,
+  117,
+  99
+ ],
+ "gami-labs": [
+  41,
+  47,
+  45
+ ],
+ "gate-sol": [
+  159,
+  175,
+  167
+ ],
+ "gauntlet": [
+  4,
+  8,
+  6
+ ],
+ "gemini": [
+  60,
+  63,
+  62
+ ],
+ "gmx-solana": [
+  144,
+  193,
+  183
+ ],
+ "gtbtc": [
+  91,
+  99,
+  94
+ ],
+ "hashkey-exchange": [
+  64,
+  66,
+  65
+ ],
+ "helius-staked-sol": [
+  105,
+  119,
+  114
+ ],
+ "hive-protocol": [
+  77,
+  91,
+  84
+ ],
+ "htx": [
+  53,
+  56,
+  55
+ ],
+ "hylo-protocol": [
+  183,
+  200,
+  193
+ ],
+ "hyperithm": [
+  11,
+  24,
+  15
+ ],
+ "indodax": [
+  79,
+  84,
+  81
+ ],
+ "infinifi": [
+  96,
+  197,
+  137
+ ],
+ "ink-bridge": [
+  170,
+  186,
+  179
+ ],
+ "ipor-fusion": [
+  126,
+  180,
+  143
+ ],
+ "jagpool-staked-sol": [
+  144,
+  158,
+  150
+ ],
+ "jpool": [
+  89,
+  102,
+  96
+ ],
+ "k3-capital": [
+  10,
+  23,
+  15
+ ],
+ "keyrock": [
+  39,
+  46,
+  44
+ ],
+ "korbit": [
+  67,
+  75,
+  72
+ ],
+ "kraken-bitcoin": [
+  72,
+  76,
+  74
+ ],
+ "kucoin": [
+  59,
+  62,
+  60
+ ],
+ "lagoon": [
+  12,
+  29,
+  19
+ ],
+ "lightning-network": [
+  100,
+  150,
+  115
+ ],
+ "liminal-basis": [
+  115,
+  167,
+  141
+ ],
+ "linea-bridge": [
+  101,
+  118,
+  106
+ ],
+ "liquid-collective": [
+  69,
+  73,
+  71
+ ],
+ "lofty": [
+  80,
+  97,
+  88
+ ],
+ "loopscale-lending": [
+  129,
+  199,
+  169
+ ],
+ "lulo": [
+  18,
+  41,
+  28
+ ],
+ "makina": [
+  40,
+  47,
+  44
+ ],
+ "manta-cedefi": [
+  107,
+  159,
+  135
+ ],
+ "mantle-restaking": [
+  158,
+  174,
+  168
+ ],
+ "marginfi-lending": [
+  133,
+  200,
+  185
+ ],
+ "mellow-core": [
+  20,
+  36,
+  26
+ ],
+ "metric-v1": [
+  99,
+  199,
+  168
+ ],
+ "mezo-earn": [
+  155,
+  173,
+  164
+ ],
+ "mystic-finance-lending": [
+  14,
+  40,
+  29
+ ],
+ "nado-spot": [
+  9,
+  44,
+  24
+ ],
+ "nexus-btc": [
+  92,
+  101,
+  95
+ ],
+ "niza": [
+  177,
+  189,
+  184
+ ],
+ "noble": [
+  106,
+  140,
+  124
+ ],
+ "nodedao": [
+  137,
+  164,
+  152
+ ],
+ "nonce-capital": [
+  13,
+  34,
+  23
+ ],
+ "noon": [
+  115,
+  199,
+  162
+ ],
+ "obeliskbtc": [
+  164,
+  188,
+  179
+ ],
+ "okx-xbtc": [
+  147,
+  158,
+  152
+ ],
+ "onre": [
+  77,
+  88,
+  81
+ ],
+ "opentrade": [
+  2,
+  8,
+  6
+ ],
+ "orangex": [
+  151,
+  166,
+  160
+ ],
+ "origami-finance": [
+  165,
+  186,
+  178
+ ],
+ "osl-exchange": [
+  78,
+  84,
+  80
+ ],
+ "ourbit": [
+  105,
+  116,
+  112
+ ],
+ "pacifica-bridge": [
+  191,
+  198,
+  195
+ ],
+ "phantom-sol": [
+  107,
+  117,
+  111
+ ],
+ "phase-delegation": [
+  136,
+  158,
+  145
+ ],
+ "pionex": [
+  105,
+  114,
+  110
+ ],
+ "plasma-one": [
+  181,
+  191,
+  187
+ ],
+ "plasma-saving-vaults": [
+  174,
+  199,
+  191
+ ],
+ "plume-vaults": [
+  79,
+  90,
+  84
+ ],
+ "poloniex": [
+  74,
+  80,
+  77
+ ],
+ "polygon-zkevm-bridge": [
+  171,
+  182,
+  177
+ ],
+ "polymarket-international": [
+  1,
+  2,
+  1
+ ],
+ "popdex-bridge": [
+  130,
+  145,
+  135
+ ],
+ "project-0": [
+  16,
+  40,
+  29
+ ],
+ "project-x": [
+  91,
+  197,
+  144
+ ],
+ "pulsechain-bridge": [
+  169,
+  180,
+  175
+ ],
+ "r25": [
+  86,
+  109,
+  93
+ ],
+ "re7-labs": [
+  28,
+  39,
+  34
+ ],
+ "reti-pooling": [
+  10,
+  20,
+  14
+ ],
+ "rhea-lst": [
+  136,
+  148,
+  141
+ ],
+ "ring-few": [
+  172,
+  191,
+  185
+ ],
+ "robinhood": [
+  51,
+  55,
+  53
+ ],
+ "robinhood-chain-bridge": [
+  81,
+  93,
+  85
+ ],
+ "rockawayx": [
+  17,
+  34,
+  25
+ ],
+ "rocketswap-anubis-v2": [
+  65,
+  128,
+  81
+ ],
+ "rsk-bridge": [
+  136,
+  151,
+  143
+ ],
+ "rysk-v12": [
+  175,
+  189,
+  183
+ ],
+ "saturn": [
+  15,
+  24,
+  20
+ ],
+ "scroll-bridge": [
+  188,
+  196,
+  193
+ ],
+ "sentora-curator": [
+  3,
+  8,
+  4
+ ],
+ "shift-defi": [
+  93,
+  196,
+  131
+ ],
+ "solv-strategies": [
+  138,
+  189,
+  156
+ ],
+ "solvbtc-lsts": [
+  122,
+  133,
+  128
+ ],
+ "sonic-gateway": [
+  128,
+  141,
+  134
+ ],
+ "springsui": [
+  129,
+  142,
+  135
+ ],
+ "stackingdao": [
+  110,
+  123,
+  118
+ ],
+ "stacks-sbtc": [
+  92,
+  99,
+  95
+ ],
+ "stakee": [
+  145,
+  177,
+  165
+ ],
+ "starknet-btc-staking": [
+  159,
+  171,
+  165
+ ],
+ "steakhouse-financial": [
+  1,
+  5,
+  2
+ ],
+ "stellar-defi-hub": [
+  28,
+  37,
+  33
+ ],
+ "sthype": [
+  98,
+  106,
+  101
+ ],
+ "stkesol-by-sol-strategies": [
+  167,
+  178,
+  173
+ ],
+ "suibridge": [
+  158,
+  180,
+  171
+ ],
+ "symbiotic": [
+  2,
+  7,
+  6
+ ],
+ "templar-lending": [
+  21,
+  45,
+  34
+ ],
+ "theo-network-thusd": [
+  95,
+  128,
+  109
+ ],
+ "tonstakers-lsd": [
+  83,
+  92,
+  88
+ ],
+ "toobit": [
+  122,
+  134,
+  129
+ ],
+ "tori-finance": [
+  92,
+  138,
+  117
+ ],
+ "tulipa-capital": [
+  26,
+  38,
+  33
+ ],
+ "txflow-bridge": [
+  149,
+  159,
+  154
+ ],
+ "tydro": [
+  112,
+  194,
+  139
+ ],
+ "ultrayield-curator": [
+  36,
+  43,
+  40
+ ],
+ "unit": [
+  68,
+  74,
+  71
+ ],
+ "upshift": [
+  7,
+  16,
+  9
+ ],
+ "usdcx": [
+  150,
+  165,
+  157
+ ],
+ "usdd": [
+  67,
+  90,
+  68
+ ],
+ "usdt0": [
+  60,
+  61,
+  61
+ ],
+ "valos": [
+  17,
+  32,
+  25
+ ],
+ "valr": [
+  121,
+  131,
+  126
+ ],
+ "veda": [
+  2,
+  8,
+  4
+ ],
+ "vfat.io": [
+  13,
+  37,
+  23
+ ],
+ "vishwa": [
+  154,
+  164,
+  159
+ ],
+ "wbtc": [
+  55,
+  60,
+  58
+ ],
+ "world-chain-bridge": [
+  94,
+  110,
+  98
+ ],
+ "wtao": [
+  189,
+  197,
+  194
+ ],
+ "xrpl-dex": [
+  92,
+  198,
+  146
+ ],
+ "y10k-capital": [
+  47,
+  48,
+  48
+ ],
+ "yuzu-money": [
+  111,
+  200,
+  161
+ ],
+ "zircuit-staking": [
+  132,
+  148,
+  141
+ ],
+ "zksync-era-txbridge": [
+  127,
+  143,
+  133
+ ],
+ "zoo-finance": [
+  12,
+  43,
+  27
+ ],
+ "zoomex": [
+  131,
+  147,
+  139
+ ]
+}

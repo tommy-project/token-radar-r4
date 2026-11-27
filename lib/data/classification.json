@@ -1,0 +1,1802 @@
+[
+ {
+  "slug": "armitage-by-wintermute",
+  "token_status": "probable_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://dappsatlas.com/dapp/armitage-by-wintermute",
+  "evidence_note": "No Armitage protocol token; ARMUSDCS/armUSDTs/armUSDCp/armUSDTp are per-vault ERC-4626 share receipts (Morpho Vault V2), CoinGecko-tracked as vault tokens. Parent Wintermute is a private market maker with no token. B2B, professional-investor only.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "axis",
+  "token_status": "has_token",
+  "confidence": 0.85,
+  "evidence_url": "https://tradingplatform.com.tr/en/crypto/axis-usd",
+  "evidence_note": "USDx is Axis's own synthetic dollar, trades ~$0.9985, mcap ~$82M, rank #272-274 (CoinGecko). Governance token planned with public sale, but the product token already trades. TVL $70M approx. = USDx supply. Top-10 holders control 98% of supply.",
+  "exclusion_reason": "has_token: USDx already trades",
+  "is_watchlist": true
+ },
+ {
+  "slug": "b14g",
+  "token_status": "probable_tokenless",
+  "confidence": 0.8,
+  "evidence_url": "https://pwn.watch/t/b14g",
+  "evidence_note": "No native token found; Bitcoin dual-staking on Core. Exploit 31 Oct 2026: ~97M CORE drained (~$1.47M) via zero-value withdrawal bug; contracts paused; ~70% recovered via Core hard fork 2 Nov 2026; 9M CORE frozen by exchanges. Demote on security grounds. FIX 27 Nov 2026: demotion actioned - ranked #9 with a deposit plan that never mentioned the exploit; excluded from FARM/THIN deposit recommendations until the post-mortem is published.",
+  "exclusion_reason": "security: 31 Oct 2026 exploit - 97M CORE (~$1.47M) drained via zero-value withdrawal bug; contracts paused; post-mortem pending - demoted on security grounds",
+  "is_watchlist": true
+ },
+ {
+  "slug": "bittensor-dtao",
+  "token_status": "parent_token_trades",
+  "confidence": 1.0,
+  "evidence_url": "https://www.binance.bh/en/price/bittensor",
+  "evidence_note": "TAO trades ~$183.8, mcap ~$2.15B, rank #37-39, Binance TAO/USDT. dTAO subnets are priced in TAO; the farm thesis would be TAO itself, which already trades.",
+  "exclusion_reason": "parent_token_trades: TAO already trades",
+  "is_watchlist": true
+ },
+ {
+  "slug": "clearstar",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://dappsatlas.com/dapp/clearstar",
+  "evidence_note": "Explicit 'no token' (dappsatlas); Swiss risk research/advisory + curator since 2022; no audits listed. Name collision: unrelated ClearStar background-screening company. FIX 27 Nov 2026: confidence 0.90+ -> 0.85 - verdict rested on a single dappsatlas.com page; second independent source outstanding.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "curvance",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.9,
+  "evidence_url": "https://boxmining.com/curvance-cve-token-airdrop-guide/",
+  "evidence_note": "CVE designed in docs, max 420,000,069, no contract/TGE; terms of use eff. 22 Nov 2025 state no tokens issued; no CVE contract in Monad registry; no TGE/claim (updated 26 Nov 2026).",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "doppler-finance",
+  "token_status": "has_token",
+  "confidence": 1.0,
+  "evidence_url": "https://blog.doppler.finance/blog/xdp-first-month-recap",
+  "evidence_note": "XDP launched 28 Sep 2026, BEFORE the 14 Nov snapshot - DefiLlama's record simply missed it. Native utility/governance token, 10B supply; trading debut on Binance Alpha, OKX, Kraken, KuCoin 28 Sep; Bithumb 9 Oct. Major false positive.",
+  "exclusion_reason": "has_token: XDP already trades (TGE 28 Sep 2026)",
+  "is_watchlist": true
+ },
+ {
+  "slug": "ember",
+  "token_status": "probable_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://sbidm.com/press-releases/sbi-digital-markets-and-ember-protocol-partner-to-explore-institutional-rwa-tokenization-and-onchain-distribution-on-arbitrum/",
+  "evidence_note": "No Ember protocol token found; per-product vault receipts (e.g. eTPLUS). SBI Digital Markets MoU 2 Nov 2026 is exploratory - no products or dates disclosed.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "firelight",
+  "token_status": "probable_tokenless",
+  "confidence": 0.8,
+  "evidence_url": "https://firelight.finance/articles/understanding-stxrp-on-firelight-share-price-premiums-and-redemption",
+  "evidence_note": "No native governance token; stXRP is an ERC-4626 vault receipt (own docs), live 6 Oct 2026, rewards not active until Phase 2 (early 2026); Firelight Points accrue separately. Incubated by Sentora. Unrelated small Firelight token on Base is not linked. Re-checked 27 Nov 2026: Firelight Points still accrue hourly for stakers (SpendTheBits, updated 13 Nov 2026); unstaking now takes 30-60 days since the 6 Oct 2026 cover launch. Tier B stands.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "galaxy-curation",
+  "token_status": "parent_token_trades",
+  "confidence": 0.9,
+  "evidence_url": "https://www.stockwatch.com/News/Item/Z-C!GLXY-3841841/C/GLXY",
+  "evidence_note": "Parent Galaxy Digital Inc. is Nasdaq-listed, GLXY equity (a stock, not a crypto token), $11.56, mcap $4.46B (Finnhub, 25 Nov 2026). Galaxy Curator launched 16 Jul 2026 on Morpho, via Fireblocks Earn to 2,400+ institutional clients. No crypto token will launch; no retail farm path.",
+  "exclusion_reason": "parent_token_trades: parent is Nasdaq-listed GLXY equity",
+  "is_watchlist": true
+ },
+ {
+  "slug": "gami-labs",
+  "token_status": "probable_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://gamilabs.medium.com/gamilabs-vault-airdrop-how-to-position-yourself-for-maximum-allocation-cc99416a57af",
+  "evidence_note": "Own Medium: 'GamiLabs currently has no token... they haven't launched a token yet.' Institutional curator on Lagoon/Upshift rails; Luxembourg entity (Gami Investment Labs S.A.).",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "gauntlet",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.95,
+  "evidence_url": "https://blog.web3wagmi.com/gauntlet-guide",
+  "evidence_note": "No token; private risk firm since 2018; $125M Series C Jul 2026 from SBI Holdings. CryptoRank: 'No Token'.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "hive-protocol",
+  "token_status": "parent_token_trades",
+  "confidence": 0.9,
+  "evidence_url": "https://cryptonist.co/data/protocols/hive-protocol/",
+  "evidence_note": "'Stake BTC, safeguard B2, and receive $B2 Tokens' (DefiLlama listing text). B2 is BSquared Network's native token, trades ~$0.41, mcap ~$19M (KuCoin/Gate). Distinguish from unrelated HIVE/Hive tokens.",
+  "exclusion_reason": "parent_token_trades: B2 already trades",
+  "is_watchlist": true
+ },
+ {
+  "slug": "hyperithm",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://dappsatlas.com/dapp/hyperithm",
+  "evidence_note": "No token (dappsatlas: 'DefiLlama shows no token'). Private asset manager Tokyo/Seoul since 2018; institutional only. mHYPER/aHYPER/marbbtc are Midas-issued fund tokens, not Hyperithm's own token. Disclosed personal-information breach 6 Nov 2026. FIX 27 Nov 2026: confidence 0.90+ -> 0.85 - verdict rested on a single dappsatlas.com page; second independent source outstanding.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "infinifi",
+  "token_status": "has_token",
+  "confidence": 1.0,
+  "evidence_url": "https://www.prnewswire.com/apac/news-releases/infinifi-launches--airdrops-infi-token-expanding-protocol-utility-and-institutional-participation-302941759.html",
+  "evidence_note": "INFI TGE 17 Nov 2026 15:30 UTC - 3 days AFTER the snapshot, so genuinely pre-token in the sealed snapshot but now trading. Ethereum + Base contracts; airdrop 8.3% of supply; Gate/OKX/Kraken/KuCoin. Also iUSD/siUSD/liUSD product tokens. Timing must be flagged explicitly.",
+  "exclusion_reason": "has_token: INFI TGE 17 Nov 2026 (post-snapshot)",
+  "is_watchlist": true
+ },
+ {
+  "slug": "k3-capital",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://dappsatlas.com/dapp/k3-capital",
+  "evidence_note": "No token (dappsatlas: 'DefiLlama shows no token'; 'K3 has no governance token'). Private fund manager; sBOLD/rsUSDe are other protocols' wrappers. FIX 27 Nov 2026: confidence 0.90+ -> 0.85 - verdict rested on a single dappsatlas.com page; second independent source outstanding.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "keyrock",
+  "token_status": "probable_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://pitchbook.com/profiles/company/230106-70",
+  "evidence_note": "Brussels market maker since 2017; private; Series C Mar 2026 ($100M, $1.1B valuation, SC Ventures/Ripple). No token found in any source.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "lagoon",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://dappsatlas.com/dapp/lagoon",
+  "evidence_note": "No native token (dappsatlas: 'DefiLlama shows no token for Lagoon. The homepage does not mention one either'). ERC-7540 vault factory; curators on it include Tulipa and Gami - double-counting risk. FIX 27 Nov 2026: confidence 0.90+ -> 0.85 - verdict rested on a single dappsatlas.com page; second independent source outstanding.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "lightning-network",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.95,
+  "evidence_url": "https://zipmex.com/blog/what-is-the-lightning-network-complete-bitcoin-layer-2-guide-2026/",
+  "evidence_note": "No token by design, never will be ('The money is always real BTC: the network has no token of its own'). Eligible but vacuous launch premise - a token cannot launch for a protocol that is a Bitcoin payment layer by design. FIX 27 Nov 2026: demoted out of the eligible ranking block - the audit instructed vacuous rows to stay at the bottom; ranked #18 on expected value alone, which misread as a $3.7M launch value for something that can never launch.",
+  "exclusion_reason": "token-impossible: Bitcoin payment layer with no token by design and never will be one - a token thesis here is vacuous, not early",
+  "is_watchlist": true
+ },
+ {
+  "slug": "lofty",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://altstreet.investments/platforms/reviews/lofty",
+  "evidence_note": "No single LOFTY protocol token found, BUT each property is tokenised as its own Algorand Standard Asset - $50 tokens = Wyoming DAO LLC membership interests, tradeable in-app on Lofty's secondary marketplace. The 'one token to come' premise does not fit.",
+  "exclusion_reason": "ambiguous: per-property tokens, no single protocol token",
+  "is_watchlist": true
+ },
+ {
+  "slug": "mezo-earn",
+  "token_status": "parent_token_trades",
+  "confidence": 0.9,
+  "evidence_url": "https://justscreener.com/en/market/MEZO",
+  "evidence_note": "MEZO trades on KuCoin/Gate ~$0.0026; mcap figures conflict across aggregators ($233k CMC vs $1.31M CoinGecko - different circulating-supply counts: 86M vs 500M). Thin liquidity (24h vol ~$10K). Mezo Earn is a product on the Mezo chain.",
+  "exclusion_reason": "parent_token_trades: MEZO already trades",
+  "is_watchlist": true
+ },
+ {
+  "slug": "noble",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://defillama.com/protocol/noble",
+  "evidence_note": "No native token recorded (DefiLlama). BUT Circle is discontinuing USDC/CCTP v1 on Noble: new minting stopped 13 Oct 2026, CCTP V1 contracts pause 1 Dec 2026, Noble USDC contract pauses 12 Jan 2027, manual redemption from 13 Jan 2027 (CoinStats/Cobo, Nov 2026). Declining relevance - demote. FIX 27 Nov 2026: demotion actioned - the CCTP pause falls inside the plan window.",
+  "exclusion_reason": "wind-down: Circle discontinued USDC/CCTP v1 on Noble - new minting stopped 13 Oct 2026, CCTP V1 contracts pause 1 Dec 2026, Noble USDC contract pauses 12 Jan 2027 - declining relevance, demoted",
+  "is_watchlist": true
+ },
+ {
+  "slug": "nonce-capital",
+  "token_status": "probable_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://defillama.com/protocol/nonce-capital",
+  "evidence_note": "No token found; curator of ether.fi Liquid vaults + Midas funds; listed Sep 2026, $514M TVL; overlaps Veda's ether.fi Liquid TVL. FIX 27 Nov 2026: re-search returned no explicit 'no token' statement; downgraded confirmed 0.90 -> probable 0.85 pending re-verification.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "onre",
+  "token_status": "has_token",
+  "confidence": 1.0,
+  "evidence_url": "https://www.bybit.global/en/price/onyc/",
+  "evidence_note": "ONYC is OnRe's own yield-bearing token, CoinGecko $1.17, mcap ~$87.7M, rank ~261, Solana contract, Orca $3.93M 24h vol (CoinGecko data via Bybit, 26 Nov 2026). TVL largely IS the token.",
+  "exclusion_reason": "has_token: ONYC already trades",
+  "is_watchlist": true
+ },
+ {
+  "slug": "opentrade",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://dappsatlas.com/dapp/opentrade",
+  "evidence_note": "No native token (dappsatlas: 'DefiLlama shows no token for OpenTrade'). B2B RWA vaults; institutional/allowlist, weak retail farmability. Vault tokens XTBT/TBV are per-vault receipts. FIX 27 Nov 2026: confidence 0.90+ -> 0.85 - verdict rested on a single dappsatlas.com page; second independent source outstanding.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "plume-vaults",
+  "token_status": "parent_token_trades",
+  "confidence": 1.0,
+  "evidence_url": "https://chainregistry.net/coins/plume",
+  "evidence_note": "PLUME trades $0.0107, mcap ~$75M, ~9 exchanges incl. Binance (PLUME/USDT). PLUME is Plume L1 gas/staking/governance token.",
+  "exclusion_reason": "parent_token_trades: PLUME already trades",
+  "is_watchlist": true
+ },
+ {
+  "slug": "r25",
+  "token_status": "has_token",
+  "confidence": 0.85,
+  "evidence_url": "https://defillama.com/stablecoin/r25-rcusd",
+  "evidence_note": "rcUSD + rcUSDp are R25's own issued tokens, launched on Sui 25 Nov 2025; rcUSD mcap $18.3M (DefiLlama). Also rcUSD+ on Polygon. No governance token announced.",
+  "exclusion_reason": "has_token: rcUSD/rcUSDp already trade",
+  "is_watchlist": true
+ },
+ {
+  "slug": "reti-pooling",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://dappsatlas.com/dapp/reti-pooling",
+  "evidence_note": "No RETI token (dappsatlas: 'has no token... rewards come from staking itself'; 'DefiLlama lists no token'). Rewards are ALGO staking rewards; Algorand pools since Jan 2025; TVL -21-25% over 30d.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "rockawayx",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.9,
+  "evidence_url": "https://defillama.com/protocol/rockawayx",
+  "evidence_note": "No token listed; private investment firm, $2B+ AUM (own site); Morpho/Kamino curator; institutional. NOTE: 27 Nov re-search returned no explicit 'no token' statement (own-site vault announcements only) - verdict rests on earlier same-day research; re-verify before final use. FIX 27 Nov 2026: re-verification complete - dappsatlas review (updated 4 Nov 2026): \"Does RockawayX have a token? No. DefiLlama lists no token for RockawayX, and its homepage does not mention one.\" Confirmed 0.90 stands.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "saturn",
+  "token_status": "probable_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://www.zama.org/post/confidential-yield-is-now-available-for-plume-nuva-and-yuzu",
+  "evidence_note": "No SATURN token found; curator, Morpho confidential vaults with Hyperithm, Zama vault launched 18 Nov 2026; vault share satcUSDC is an ERC-4626 receipt. Tiny public track record.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "steakhouse-financial",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://dappsatlas.com/dapp/steakhouse-financial",
+  "evidence_note": "No token (dappsatlas: 'Steakhouse has no token according to DefiLlama... No native token exists'). Morpho curator incl. Coinbase vaults; largest watchlist TVL $2.75B. bbq* vault shares are ERC-4626 receipts, not protocol tokens. FIX 27 Nov 2026: confidence 0.90+ -> 0.85 - verdict rested on a single dappsatlas.com page; second independent source outstanding.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "symbiotic",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.95,
+  "evidence_url": "https://kanalcoin.com/symbiotic-review-2026",
+  "evidence_note": "No token, no TGE; points since Jun 2024; $34.8M raised. Kanalcoin: 'Native token: None found'; DropsTab: 'Symbiotic has no token. No token contract is deployed on Ethereum'. Re-checked 27 Nov 2026: Kanalcoin review (updated 16 Nov 2026) - Points program live (Core V2 formula); DropsTab tracks an active Point Farming campaign, no end date announced; tier B stands.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "tori-finance",
+  "token_status": "has_token",
+  "confidence": 0.85,
+  "evidence_url": "https://docs.tori.finance/resources/integrations",
+  "evidence_note": "trUSD/strUSD are Tori's own synthetic dollar, trade via Curve pools + Pendle PT/YT (official docs list Curve, Fluid, Pendle, Morpho integrations). Cores points since 23 Jun 2026; governance not announced; $50M pre-deposit.",
+  "exclusion_reason": "has_token: trUSD/strUSD already trade",
+  "is_watchlist": true
+ },
+ {
+  "slug": "tulipa-capital",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://dappsatlas.com/dapp/tulipa-capital",
+  "evidence_note": "Explicit 'No token' (dappsatlas: 'DefiLlama shows no token for Tulipa Capital, and the project does not mention one'). Curator on Lagoon; vault receipt tulipaUSDC; overlaps Lagoon TVL. FIX 27 Nov 2026: confidence 0.90+ -> 0.85 - verdict rested on a single dappsatlas.com page; second independent source outstanding.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "tydro",
+  "token_status": "parent_token_trades",
+  "confidence": 0.85,
+  "evidence_url": "https://defillama.com/research/spotlight/white-label-aave-deployment-the-risk-function-an-operator-cannot-rebuild-alone",
+  "evidence_note": "No TYDRO token; farm thesis is INK, Kraken/Ink chain token, already trading; INK airdrop confirmed but Jul-Sep 2026 window passed without distribution. Markets halted May 2026 after suspected oracle attack (Chaos Labs), resumed ~10 May 2026 after Chainlink migration; TVL $56M.",
+  "exclusion_reason": "parent_token_trades: farm thesis is INK, already trading",
+  "is_watchlist": true
+ },
+ {
+  "slug": "upshift",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.9,
+  "evidence_url": "https://coinlaunch.space/projects/upshift-finance/",
+  "evidence_note": "No token, no TGE (CoinLaunch, updated 25 Nov 2026: 'the project has given no hints about a potential release of a native token'; 'An Upshift Finance airdrop and TGE are not confirmed'). Points Season 2 live; powered by August prime brokerage, $16M raised. Kelp DAO exploit Apr 2026 froze vaults - risk flag. Re-checked 27 Nov 2026: CoinLaunch (updated 25 Nov 2026) - the official app still labels the program Season 2; tier B stands.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "usdd",
+  "token_status": "has_token",
+  "confidence": 1.0,
+  "evidence_url": "https://defillama.com/stablecoin/usdd",
+  "evidence_note": "USDD itself trades ~$0.998, mcap $1.43-1.50B, CoinGecko rank ~50-52, Tron contract (DefiLlama: mcap $1.501B as of 26 Nov 2026).",
+  "exclusion_reason": "has_token: USDD itself trades",
+  "is_watchlist": true
+ },
+ {
+  "slug": "valos",
+  "token_status": "probable_tokenless",
+  "confidence": 0.8,
+  "evidence_url": "https://defillama.com/protocol/valos",
+  "evidence_note": "No Valos governance token found; vUSD is the per-vault ERC-4626 share token (Accountable, $106M supply, NAV 1.05, 30-day transfer volume $0 - no secondary market). Permissioned (KYC, $100k minimum, non-US professional/US accredited). RWA private credit on Monad, 4 months old, unaudited (DIA).",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "veda",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.95,
+  "evidence_url": "https://blog.web3wagmi.com/veda-guide",
+  "evidence_note": "No VEDA token; points; BoringVault infra; $18M raised Jun 2025. Web3wagmi guide updated 13 Nov 2026: 'There is no VEDA token and no Veda airdrop announced... CoinGecko lists no Veda token'; Veda Points 2024 onward, non-transferable, no conversion promise. FIX 27 Nov 2026: web3wagmi guide updated 13 Nov 2026 - \"no Veda-run points season open today\"; live incentives sit with partners (ether.fi membership points, Kraken/MetaMask yield), not with Veda. Tier B->D; farm plan rewritten as monitoring with a partner-rewards note.",
+  "exclusion_reason": null,
+  "is_watchlist": true
+ },
+ {
+  "slug": "yuzu-money",
+  "token_status": "has_token",
+  "confidence": 0.85,
+  "evidence_url": "https://coinscoop.org/stablecoins/yzusd/",
+  "evidence_note": "yzUSD is Yuzu's own overcollateralized stablecoin, ~$27.4M circulation, trades in pools on Plasma/Monad/Ethereum (Curve yzUSD/USDT0, Pendle LP per own docs); syzUSD/yzPP tranches; no governance announced; TVL -16.7% 7d; yzUSD supply -50.7% over 30d.",
+  "exclusion_reason": "has_token: yzUSD already trades",
+  "is_watchlist": true
+ },
+ {
+  "slug": "bybit",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/bybit",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "bitfinex",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/bitfinex",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "robinhood",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/robinhood",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "wbtc",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/wbtc",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "binance-staked-eth",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/binance-staked-eth",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "coinbase-bridge",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/coinbase-bridge",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "bitget",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/bitget",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "binance-bitcoin",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/binance-bitcoin",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "gemini",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/gemini",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "bitstamp",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/bitstamp",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "htx",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/htx",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "usdt0",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/usdt0",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "deribit",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/deribit",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "sentora-curator",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.95,
+  "evidence_url": "https://blog.web3wagmi.com/sentora-guide",
+  "evidence_note": "It has no token (comparison table: Token | None vs Steakhouse/Gauntlet/MEV Capital/Re7). IntoTheBlock + Trident Digital merger 6 May 2025, up to $25M round; curates PYUSD/RLUSD vaults for PayPal/Ripple/Kraken DeFi Earn; institutional, no retail farm path, no points program. Single biggest genuine pre-token protocol in the whole snapshot. Curator TVL double-counts Morpho/Kamino vaults; also curates Figure PRIME vaults.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "base-bridge",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/base-bridge",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "kucoin",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/kucoin",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "crypto-com",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/crypto-com",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "ccip",
+  "token_status": "parent_token_trades",
+  "confidence": 0.9,
+  "evidence_url": "https://defillama.com/protocol/ccip",
+  "evidence_note": "Chainlink's CCIP; LINK trades. (Evidence: DefiLlama protocol page + well-established market fact.)",
+  "exclusion_reason": "parent_token_trades: LINK already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "hashkey-exchange",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/hashkey-exchange",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "unit",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/unit",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "binance-staked-sol",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/binance-staked-sol",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "poloniex",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/poloniex",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "kraken-bitcoin",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/kraken-bitcoin",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "aster-bridge",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/aster-bridge",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "osl-exchange",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/osl-exchange",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "function-fbtc",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/function-fbtc",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "liquid-collective",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/liquid-collective",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "bingx",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/bingx",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "robinhood-chain-bridge",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/robinhood-chain-bridge",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "indodax",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/indodax",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "korbit",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/korbit",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "coinbase-wrapped-staked-eth",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/coinbase-wrapped-staked-eth",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "rocketswap-anubis-v2",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/rocketswap-anubis-v2",
+  "evidence_note": "Versioned name - house rule; parent protocol token status not separately verified. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: versioned name - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "bitvavo",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/bitvavo",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "polymarket-international",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.95,
+  "evidence_url": "https://tangem.com/en/learning-hub/post/polymarket-token-launch/",
+  "evidence_note": "Polymarket does not have a native token. Official FAQ: 'Polymarket has not announced any plans for an airdrop or token generation event' (FAQ last updated 24 Jun 2026); pUSD is collateral token, not governance; POLY ticker belongs to unrelated Polymath. CMO Oct 2025 said 'There will be a token, there will be an airdrop'; CEO teased Oct 2026; IPO also on the table (Bloomberg 13 Oct 2026); predict.fun odds 2% by 31 Dec 2026, 7% by 30 Jun 2027. pUSD is a 1:1 USDC-backed collateral wrapper (mint/redeem, no secondary market), not a governance/value token; excluded from the stablecoin rule on that basis.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "forward-industries-sol",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/forward-industries-sol",
+  "evidence_note": "Liquid staking category - house rule. Parent Forward Industries is a Nasdaq-listed SOL treasury company; the slug is its staked-SOL product.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "cian-yield-layer",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://dappsatlas.com/dapp/cian-yield-layer",
+  "evidence_note": "No native token (dappsatlas: 'DefiLlama lists it... with about $274 million in total value locked. It has been tracked since November 2024 and has no native token'). Vault receipts (ylstETH etc.) are per-vault receipts; TVL down from $1.45B Q3 2025 peak. FIX 27 Nov 2026: confidence 0.90+ -> 0.85 - verdict rested on a single dappsatlas.com page; second independent source outstanding.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "defi-saver-asset-management",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.95,
+  "evidence_url": "https://oakresearch.io/en/reports/protocols/defi-saver-all-in-one-interface-for-defi-management",
+  "evidence_note": "OAK Research: 'the protocol has never launched a token for fundraising'. Non-custodial tool since 2019; token launch unlikely by design - eligible but demote slightly on token-likelihood grounds.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "bitunix",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/bitunix",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "world-chain-bridge",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/world-chain-bridge",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "gtbtc",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/gtbtc",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "mellow-core",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://dappsatlas.com/dapp/mellow-restaking",
+  "evidence_note": "No token (dappsatlas: 'DefiLlama shows no token for this listing, and its homepage does not mention one'). Mellow Points live (0.00025 pts/$/hr); Lido stRATEGY vaults; parent mellow-protocol $276M total (Mellow Core $254.48M per Vitrine risk report, 7 Nov 2026); overlaps Symbiotic restaking (Mellow is Symbiotic's flagship LRT layer) - double-count risk vs symbiotic watchlist row. Re-checked 27 Nov 2026: Mellow docs (updated 24 Nov 2026) still calculate reward distribution pro-rata mellow points; points mechanism live, no conversion promise; tier B stands. FIX 27 Nov 2026: confidence 0.90+ -> 0.85 - verdict rested on a single dappsatlas.com page; second independent source outstanding.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "nexus-btc",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/nexus-btc",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "bitfi-basis",
+  "token_status": "has_token",
+  "confidence": 0.85,
+  "evidence_url": "https://blog.kraken.com/product/asset-listings/bfi-is-available-for-trading",
+  "evidence_note": "BFI is BitFi's native token: TGE 20 Nov 2026, claims opened the same day, trading on Kraken (BFI/USD) from 20 Nov, 1B fixed supply, 14.5% day-1 float (Kraken blog; tgeindex, checked 23 Nov 2026). FIX 27 Nov 2026: the audit classified BitFi probable_tokenless on bfUSD/bfBTC deposit receipts - the receipt test was applied to the wrong tokens; the protocol's own governance token BFI is the test, and it trades.",
+  "exclusion_reason": "has_token: BFI TGE 20 Nov 2026, trades on Kraken (BFI/USD)",
+  "is_watchlist": false
+ },
+ {
+  "slug": "linea-bridge",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/linea-bridge",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "figure-markets-prime",
+  "token_status": "parent_token_trades",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/figure-markets-prime",
+  "evidence_note": "Parent Figure Technology Solutions is Nasdaq-listed (FIGR, IPO 11 Sep 2025); also FGRD tokenized stock and YLDS SEC-registered stablecoin. Prime is Figure's on-chain lending marketplace (Democratized Prime).",
+  "exclusion_reason": "parent_token_trades: FIGR equity already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "dfdv-staked-sol",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/dfdv-staked-sol",
+  "evidence_note": "Liquid staking category - house rule. Parent DeFi Development Corp (DFDV stock); the slug is its staked-SOL product.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "stacks-sbtc",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/stacks-sbtc",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "aera-v3",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/aera-v3",
+  "evidence_note": "Versioned name - house rule; parent protocol token status not separately verified. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: versioned name - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "sthype",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/sthype",
+  "evidence_note": "Liquid staking category - house rule. Staked HYPE; HYPE trades.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "tonstakers-lsd",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/tonstakers-lsd",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "fassets",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/fassets",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "coindcx",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/coindcx",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "exsat-staking-btc",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/exsat-staking-btc",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "theo-network-thusd",
+  "token_status": "has_token",
+  "confidence": 0.85,
+  "evidence_url": "https://coindataflow.com/en/currency/theo-usd",
+  "evidence_note": "thUSD is Theo's own yield-bearing stablecoin, trades (~$0.9982, 24h volume $21.35K, CoinGecko-tracked); thGOLD/thBILL also Theo's own tokens (thBILL $1.016, mcap $117.7M). Do NOT confuse with unrelated THEO tickers (Autheo's THEO on Hydrex, Theopetra, Solana meme THEO).",
+  "exclusion_reason": "has_token: thUSD/thBILL already trade",
+  "is_watchlist": false
+ },
+ {
+  "slug": "figure-markets-exchange",
+  "token_status": "parent_token_trades",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/figure-markets-exchange",
+  "evidence_note": "Same parent as prime (FIGR, Nasdaq-listed, IPO 11 Sep 2025); onchain equity network.",
+  "exclusion_reason": "parent_token_trades: FIGR equity already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "phantom-sol",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/phantom-sol",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "bybit-staked-sol",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/bybit-staked-sol",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "pionex",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/pionex",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "bitrue",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/bitrue",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "jpool",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/jpool",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "ourbit",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/ourbit",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "bitget-bgbtc",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/bitget-bgbtc",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "extended-perps",
+  "token_status": "probable_tokenless",
+  "confidence": 0.8,
+  "evidence_url": "https://cryptobriefing.com/extended-xten-airdrop-nov-29/",
+  "evidence_note": "XTEN token announced (1B genesis, 30% for Points) but TGE/claiming NOT open as of 26 Nov 2026; only a pre-market perp (XTENUSDC) trades on edgeX; points season live; settled on Circle's Arc after Starknet to Arc migration 22 Oct 2026. TIMING: XTEN distribution starts 29 Nov, spot market opens 15:00 UTC 30 Nov 2026 - token will almost certainly be trading before the 14 Dec deadline; verdict is date-stamped 27 Nov 2026. FIX 27 Nov 2026: Extended Points were counted in a final snapshot taken 6 Nov 2026 - a deposit now earns zero XTEN; recipients must sign the Community Distribution Terms in the app by 08:30 UTC 29 Nov 2026 for the first batch (window closes 31 Dec 2026). Farm plan rewritten as a claim/signing plan.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "avant-avusd",
+  "token_status": "has_token",
+  "confidence": 0.85,
+  "evidence_url": "https://www.diadata.org/map/global-stablecoins/issuer/avant-protocol/",
+  "evidence_note": "avUSD is Avant's own issued stable-value token, trades (89.4M supply across 6 chains, price tracked); governance token AVANT 'described as forthcoming' in docs. AVANT TGE was scheduled mid-Sep 2026 per Bitrue but no launch evidence found as of 27 Nov 2026 - unresolved, do not assume launched.",
+  "exclusion_reason": "has_token: avUSD already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "zksync-era-txbridge",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/zksync-era-txbridge",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "valr",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/valr",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "phase-delegation",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/phase-delegation",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "helius-staked-sol",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/helius-staked-sol",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "stellar-defi-hub",
+  "token_status": "probable_tokenless",
+  "confidence": 0.8,
+  "evidence_url": "https://cryptonist.co/data/protocols/stellar-defi-hub/",
+  "evidence_note": "Stellar vault platform, listed 2026-08-14, $46-83M TVL (volatile, -59% 30d then +30% 7d - data noisy), no token evidence; MCap '-' on AlphaGrowth. Third-party vault platform on Stellar, NOT the chain's own product, so not parent_token_trades despite XLM trading.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "popdex-bridge",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/popdex-bridge",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "rsk-bridge",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/rsk-bridge",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "blofin",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/blofin",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "loopscale-lending",
+  "token_status": "parent_token_trades",
+  "confidence": 0.9,
+  "evidence_url": "https://solanaguides.com/loopscale-airdrop-guide",
+  "evidence_note": "The merger means there will be no Loopscale token: ORCA is the token for both apps, and your Loopscale points still convert later in 2026 (merger with Orca announced 7 Oct 2026 into 'Formation'). Also: protocol paused 5 Nov 2026 after a week of attacks on SOL/USDC Genesis Vaults (>30,000 malicious API requests/day); attacker took ~$412k undercollateralized loan + attempted ~$521k redemption (intercepted); vaults made whole, no user losses; reopened 7 Nov 2026. Also suffered an exploit Apr 2025 ($5.8M, recovered via whitehat bounty).",
+  "exclusion_reason": "parent_token_trades: ORCA is the sole token after merger",
+  "is_watchlist": false
+ },
+ {
+  "slug": "ipor-fusion",
+  "token_status": "has_token",
+  "confidence": 1.0,
+  "evidence_url": "https://alphagrowth.io/ipor-fusion",
+  "evidence_note": "IPOR trades (Gate $0.022057, mcap $424.66K, 24h turnover $24.78K); AlphaGrowth: 'Does IPOR Fusion have a token? Yes, IPOR Fusion has a token: IPOR'. NUANCE: IPOR was the governance token for the former IPOR DAO, now transitioning to Fusion DAO; governance is intended to move to FUSN, a token that has not yet launched; FUSN allocated to IPOR holders 1:1 via snapshot 9 May 2025; IPOR 'effectively discontinued' per Gate (protocol-owned liquidity withdrawn, liquidity mining suspended). IPOR still trades, so has_token stands, but the FUSN migration must be noted.",
+  "exclusion_reason": "has_token: IPOR trades (migrating to unlaunched FUSN)",
+  "is_watchlist": false
+ },
+ {
+  "slug": "stackingdao",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/stackingdao",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "circle-gateway",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/circle-gateway",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "solvbtc-lsts",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/solvbtc-lsts",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "rhea-lst",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/rhea-lst",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "toobit",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/toobit",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "jagpool-staked-sol",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/jagpool-staked-sol",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "arcus-perps",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.9,
+  "evidence_url": "https://arcusguide.com/ecosystem/arcus-points-airdrop",
+  "evidence_note": "Help Center: 'No, Arcus does not currently have a token'; Points Season 1 live since 1 Oct 2026, 250K points/week, ends no later than end H1 2027; Annex C: points carry no right to a token or airdrop; ARCUS ticker on CoinGecko belongs to unrelated Arcus Network. pTokens (PBTC etc.) are leveraged vault tokens, not governance; built by dYdX team on Robinhood Chain; dYdX founder conditionally mentioned a future token allocation for the dYdX community. Re-checked 27 Nov 2026: Season 1 live, 250K points/week on Wednesdays, ends no later than H1 2027 (airdrops.io, Nov 2026); tier B stands.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "bydfi",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/bydfi",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "usdcx",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/usdcx",
+  "evidence_note": "Stablecoin Wrapper - wrapped USDC; USDC trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: wrapped USDC - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "solv-strategies",
+  "token_status": "parent_token_trades",
+  "confidence": 0.9,
+  "evidence_url": "https://defillama.com/protocol/solv-strategies",
+  "evidence_note": "SOLV trades. (Evidence: DefiLlama protocol page + well-established market fact.)",
+  "exclusion_reason": "parent_token_trades: SOLV already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "sonic-gateway",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/sonic-gateway",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "springsui",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/springsui",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "gate-sol",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/gate-sol",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "azverse-perps",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.9,
+  "evidence_url": "https://arb.sh/exchanges/azverse?range=30d",
+  "evidence_note": "arb.sh: 'Token, none yet' across multiple snapshots; $364-485M 24h volume, $42-47M OI, 171 markets, #12-14 perp DEX. Note: volume 8-10x OI daily - 'often a sign of farming or wash trading' per arb.sh.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "nado-spot",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.9,
+  "evidence_url": "https://perpranking.com/perp-dex/nado",
+  "evidence_note": "Nado (Ink CLOB DEX, ex-Vertex team) 'has not launched a token' (perpranking); 'The docs name no token and no conversion' (perpdexguide); Points Season 2 live. Unrelated NADO meme tokens on Solana/Base are NOT linked. FIX 27 Nov 2026: Nado Points programme ended 12 Nov 2026 20:00 US Eastern - points no longer accrue, balances final; weekly cash rewards ($50k-$100k) continue but name no token conversion. Tier B->D.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "okx-xbtc",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/okx-xbtc",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "coinstore",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/coinstore",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "current",
+  "token_status": "probable_tokenless",
+  "confidence": 0.8,
+  "evidence_url": "https://defillama.com/protocol/current",
+  "evidence_note": "Sui lending protocol (current.finance), flash-loan looping up to 9x; no token evidence found in search; weaker confidence - no explicit 'no token' statement found.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "project-0",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.9,
+  "evidence_url": "https://solanaguides.com/marginfi-airdrop-guide",
+  "evidence_note": "Formerly marginfi; CryptoRank: 'No Token'. Token: None yet, no TGE date announced; Points: Live, marginfi points carried over 1:1; Jan 2026 roadmap says token after integrating majority of Solana lending TVL; Jupiter Lend live 7 Apr 2026, claimed 98% coverage. Strong candidate. FIX 27 Nov 2026: surviving farmable row of the mrgnLend program - the marginfi-lending row is demoted to a cross-reference of this row; farm this row only.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "arrakis-modular",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.9,
+  "evidence_url": "https://defillama.com/protocol/arrakis-modular",
+  "evidence_note": "No token; SPICE token promised in 2022 SAFT/lockdrop never delivered (no verified TGE); B2B market-making infra for token issuers; token unlikely.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "shift-defi",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/shift-defi",
+  "evidence_note": "Name collision: 'Shift Protocol' (perp-DEX yield vaults on Arbitrum/Ethereum/Base, no token named) vs 'SHIFT' RWA protocol (shiftrwa.xyz, docs name SHFT as future governance token) vs unrelated Solana meme SHIFT tokens. Plus the snapshot's +4,448.47% 7d change is an extreme outlier. Do not rank high; verify identity before model use.",
+  "exclusion_reason": "ambiguous: name collision + 4,448% 7d outlier",
+  "is_watchlist": false
+ },
+ {
+  "slug": "txflow-bridge",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/txflow-bridge",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "re7-labs",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.9,
+  "evidence_url": "https://defillama.com/protocol/re7-labs",
+  "evidence_note": "No token; curator arm of Re7 Capital (~$800M AUM); vault shares (RE7WBTC etc.) are ERC-4626 receipts; Stream Finance incident Nov 2025 (xUSD) is a curator-risk flag; curates Zama confidential vaults.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "starknet-btc-staking",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/starknet-btc-staking",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "bigone",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/bigone",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "vishwa",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/vishwa",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "exponent-yield-exchange",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.9,
+  "evidence_url": "https://app.blockworks.com/projects/exponent-finance/about",
+  "evidence_note": "Blockworks Intel: 'The protocol is built by Exponent Finance and has not launched a token'; $7.1M raised - $2.1M seed Nov 2024, $5M seed Apr 2026 Multicoin-led. Also: 'as of November 18, 2026, Exponent has not officially announced a token, a TGE date or claim page' (MEXC blog); v2 launched 29 May 2026. Live points program; PT/YT tokens are per-market receipts. Re-checked 27 Nov 2026: MEXC blog (18 Nov 2026) - confirmed reward programs live via the Rewards Hub (incl. OnRe Growth Vault, $10k incentives + 2.5x OnRe Points, announced 10 Nov); no token/TGE announced; tier B stands.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "zircuit-staking",
+  "token_status": "parent_token_trades",
+  "confidence": 1.0,
+  "evidence_url": "https://defillama.com/protocol/zircuit?tvl=false&events=false&bridgeVolume=true",
+  "evidence_note": "ZRC is Zircuit's native token, trades (Gate.io $0.000893, 8 exchanges; DefiLlama: $0.00089, mcap $3.27M, FDV $8.93M). The slug is the staking product of the Zircuit chain.",
+  "exclusion_reason": "parent_token_trades: ZRC already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "ink-bridge",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/ink-bridge",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "flux-finance",
+  "token_status": "parent_token_trades",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/flux-finance",
+  "evidence_note": "No native token; governed by Ondo DAO; ONDO trades (~$0.28-0.30, 10B supply); fTokens are deposit receipts; only collateral is OUSG.",
+  "exclusion_reason": "parent_token_trades: ONDO already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "coin8",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/coin8",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "zoomex",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/zoomex",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "stkesol-by-sol-strategies",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/stkesol-by-sol-strategies",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "niza",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/niza",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "pulsechain-bridge",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/pulsechain-bridge",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "aera-v2",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/aera-v2",
+  "evidence_note": "Versioned name - house rule; parent protocol token status not separately verified. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: versioned name - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "3f",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.9,
+  "evidence_url": "https://www.tradingview.com/news/the_block:98bd15973094b:0-3f-built-on-morpho-raises-4-million-to-offer-leveraged-exposure-to-tokenized-assets/",
+  "evidence_note": "Leveraged RWA vault protocol on Morpho, live Apr 2026, $38.8M, raised $4M (SAFE + token warrants - a future token is contemplated but NOT launched; no token trades). Receipt tokens wJAAA are wrapped RWA receipts. Strong candidate - token warrants = high token likelihood. Note: 3F x Steakhouse vault links to watchlist steakhouse (double-count risk).",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "ultrayield-curator",
+  "token_status": "probable_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://dappsatlas.com/dapp/ultrayield-curator",
+  "evidence_note": "Edge Capital's curator, $37M (down from $405M ATH Oct 2025 - massive TVL collapse, -90%); 'No native token is required to use the product' / 'UltraYield has no token listed on DefiLlama' (dappsatlas).",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "polygon-zkevm-bridge",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/polygon-zkevm-bridge",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "makina",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.9,
+  "evidence_url": "https://research.moni.ai/articles/makina-finance",
+  "evidence_note": "$MAK token announced with Priority ICO/Public ICO framing, Points convert to $MAK at TGE; 'A Google result mentions a MAK coin as upcoming with no market data, but the project does not confirm a launch' (dappsatlas). BUT also: hack Jan 2026, $4.2M oracle manipulation loss - flag. Machine Tokens are per-vault ERC-20 receipts (DUSD etc.). Strong TGE candidate (ICO framing) but hack flag. Note: Makina hosts Steakhouse Financial Machines - double-count with watchlist steakhouse.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "noon",
+  "token_status": "has_token",
+  "confidence": 0.9,
+  "evidence_url": "https://defillama.com/protocol/noon",
+  "evidence_note": "USN is Noon's own yield-bearing stablecoin, trades (CoinGecko #543, $38M mcap, Uniswap V3 USN/sUSN pool); sUSN is staked version; no NOON governance token found.",
+  "exclusion_reason": "has_token: USN already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "orangex",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/orangex",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "aegis-yusd",
+  "token_status": "has_token",
+  "confidence": 0.9,
+  "evidence_url": "https://defillama.com/protocol/aegis-yusd",
+  "evidence_note": "YUSD is Aegis's own BTC-backed synthetic dollar, trades (CoinGecko #640, ~$35M mcap, Uniswap V4 YUSD/USDT); governed by a DAO but no separate governance token found.",
+  "exclusion_reason": "has_token: YUSD already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "project-x",
+  "token_status": "has_token",
+  "confidence": 0.9,
+  "evidence_url": "https://prjx.exchange/",
+  "evidence_note": "PRJX is the native token (1B supply, revenue-sharing in USDC, staking 12-18% APR, points program). Token trades on the DEX itself.",
+  "exclusion_reason": "has_token: PRJX already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "byte-exchange",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/byte-exchange",
+  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "bitget-sol",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/bitget-sol",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "plasma-one",
+  "token_status": "parent_token_trades",
+  "confidence": 1.0,
+  "evidence_url": "https://www.spendnode.io/crypto-cards/plasma-one/",
+  "evidence_note": "Plasma One is the consumer neobank of the Plasma chain; cashback paid in XPL, tiers gated by XPL locks; XPL is the chain's native token, trades (~$0.09, down ~95% from $1.68 ATH). The farm thesis would be XPL, which already trades.",
+  "exclusion_reason": "parent_token_trades: farm thesis is XPL, already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "felix-vaults",
+  "token_status": "has_token",
+  "confidence": 0.9,
+  "evidence_url": "https://defillama.com/protocol/felix-vaults",
+  "evidence_note": "feUSD is Felix's own overcollateralized stablecoin, trades (CoinGecko #291-293, $75M mcap, 10 exchanges); Liquity V2 fork on HyperEVM; note the slug's TVL ($31.9M) differs from feUSD supply ($75M) - the slug tracks vaults, not stablecoin supply.",
+  "exclusion_reason": "has_token: feUSD already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "plasma-saving-vaults",
+  "token_status": "parent_token_trades",
+  "confidence": 0.9,
+  "evidence_url": "https://defillama.com/protocol/plasma-saving-vaults",
+  "evidence_note": "Plasma chain's official savings vault (app.plasma.to), powered by Veda infra; the farm thesis would be XPL, Plasma's chain token, which trades. TVL collapsed $3.078B to $31M (-99%); XPL incentives now zero. Also overlaps Veda (watchlist) - Veda provides the infra.",
+  "exclusion_reason": "parent_token_trades: farm thesis is XPL, already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "mantle-restaking",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/mantle-restaking",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "bdex-v3",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/bdex-v3",
+  "evidence_note": "Versioned name - house rule; parent protocol token status not separately verified. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: versioned name - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "mystic-finance-lending",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://dappsatlas.com/dapp/mystic-finance-lending",
+  "evidence_note": "'Mystic has no token according to DefiLlama. The only token named publicly is myPLUME' (dappsatlas); skybitcoins: 'No Mystic token listed'. myPLUME is Plume's LST receipt (PLUME trades, but myPLUME is a staking receipt of another protocol's token, not Mystic's). FIX 27 Nov 2026: confidence 0.90+ -> 0.85 - verdict rested on a single dappsatlas.com page; second independent source outstanding.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "decibel",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.9,
+  "evidence_url": "https://99airdrops.com/airdrops/decibel/",
+  "evidence_note": "No token; DCBL token planned (official site: 'Decibel will launch a token'; roadmap 'Decibel token launch expected' under Q4 2026 and beyond, with no date; Amps are 'a primary input Decibel uses when evaluating token distribution at TGE'; 'a significant portion of supply' expected for Season 0 and Season 1; no DCBL contract published). Amps points Season 1 live since Feb 2026 mainnet; usDCBL is protocol stablecoin collateral with no secondary market; Aptos Labs-incubated. TIMING RISK: DCBL could launch before the 14 Dec 2026 deadline - flag it.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "hylo-protocol",
+  "token_status": "has_token",
+  "confidence": 0.9,
+  "evidence_url": "https://defillama.com/protocol/hylo-protocol",
+  "evidence_note": "hyUSD is Hylo's own stablecoin, trades (CoinGecko #740, $24.8M mcap, Orca HYUSD/USDC pool $379k 24h vol); xSOL is leveraged SOL token; hyloSOL is its LST; XP points program exists.",
+  "exclusion_reason": "has_token: hyUSD already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "origami-finance",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/origami-finance",
+  "evidence_note": "Conflicting evidence: CryptoRank says 'No Token' and the project's own FAQ says no governance token is required to deposit; but traderindicators.net describes an OGMI token receiving a share of protocol fees, and HOHM is Origami's hOHM vault token (Olympus-related, trades). No corroboration for OGMI from primary sources - do not guess.",
+  "exclusion_reason": "ambiguous: OGMI evidence conflicts",
+  "is_watchlist": false
+ },
+ {
+  "slug": "rysk-v12",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/rysk-v12",
+  "evidence_note": "Versioned name - house rule; parent protocol token status not separately verified. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: versioned name - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "y10k-capital",
+  "token_status": "probable_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://www.y10k.capital/",
+  "evidence_note": "Yield Network's asset-management arm, RockawayX risk ops; whitelist-only flagship vault eY10K receipt; no token evidence. Institutional, whitelist-only - weak retail farmability.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "drakewell",
+  "token_status": "has_token",
+  "confidence": 0.85,
+  "evidence_url": "https://cryptonist.co/data/protocols/drakewell-usddw/",
+  "evidence_note": "USDdw is Drakewell's own fixed-yield token (basis-trading product token, $28M TVL approx. = USDdw supply); SPYdw is another product token. 1 month old, unaudited, incubated by JPEG Trading (HFT firm).",
+  "exclusion_reason": "has_token: USDdw already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "vfat.io",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.85,
+  "evidence_url": "https://dappsatlas.com/dapp/vfat-io",
+  "evidence_note": "'DefiLlama lists the token as none' (dappsatlas); 'No native token, so no token needed to use the product'; live since May 2024, 2 audits, $23-32M TVL declining. Token launch unlikely by design (tooling). FIX 27 Nov 2026: confidence 0.90+ -> 0.85 - verdict rested on a single dappsatlas.com page; second independent source outstanding.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "flowdesk",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.95,
+  "evidence_url": "https://alearesearch.io/reports/deep-dives/flowdesk",
+  "evidence_note": "Private market maker, Paris 2020, $150M+ raised, MiCA/VARA licensed, curates Morpho vaults; no token, token launch extremely unlikely (regulated TradFi-style firm). Eligible but demote on token-likelihood (like gauntlet/hyperithm).",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "anemoy-capital",
+  "token_status": "has_token",
+  "confidence": 0.9,
+  "evidence_url": "https://rwaweekly.io/products/jaaa/",
+  "evidence_note": "Anemoy issues tokenized funds: JAAA ($696M), JTRSY, LTF - fund tokens ARE Anemoy's own issued tokens (permissioned fund shares on Centrifuge). The DefiLlama slug's $28M is a subset. Parent: Janus Henderson (JHG NYSE-listed) is sub-manager, not parent.",
+  "exclusion_reason": "has_token: JAAA/JTRSY fund tokens already trade",
+  "is_watchlist": false
+ },
+ {
+  "slug": "marginfi-lending",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.9,
+  "evidence_url": "https://solanaguides.com/marginfi-airdrop-guide",
+  "evidence_note": "Same underlying mrgnLend program as project-0 (marginfi rebranded to Project 0, Sep 2025; old app deprecated, points carried 1:1, no token). Likely duplicate TVL with project-0 - do not add the two rows' TVLs together. FIX 27 Nov 2026: demoted to a cross-reference of project-0 - same mrgnLend points program; farming both rows would spend $40,000 for one points balance and double-count one airdrop.",
+  "exclusion_reason": "same-program: marginfi rebranded to Project 0 (Sep 2025); old app deprecated, points carried 1:1 - farm project-0 only, do not farm this row separately",
+  "is_watchlist": false
+ },
+ {
+  "slug": "xrpl-dex",
+  "token_status": "parent_token_trades",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/xrpl-dex",
+  "evidence_note": "XRP Ledger's native DEX; XRP trades. (Evidence: DefiLlama protocol page + well-established market fact.)",
+  "exclusion_reason": "parent_token_trades: XRP already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "nodedao",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/nodedao",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "templar-lending",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.9,
+  "evidence_url": "https://docs.templarfi.org/guide/architecture.html",
+  "evidence_note": "Templar Protocol (Cypher Lending, NEAR MPC, mainnet ~Sep 2025, $100M lending commitments) has no token per its docs (docs.templarfi.org architecture shows DAO multisig governance, no token). The TEM token belongs to unrelated Templar DAO (BSC DeFi 2.0, 2022-era) - name collision, must not confuse.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "scroll-bridge",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/scroll-bridge",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "bitlayer-ybtc-family",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/bitlayer-ybtc-family",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "apex-omni",
+  "token_status": "has_token",
+  "confidence": 1.0,
+  "evidence_url": "https://defillama.com/protocol/apex-omni",
+  "evidence_note": "APEX is ApeX Protocol's native token, trades ($0.13, DefiLlama exchange page lists 'Native Token APEX $0.13'); APEX/esAPEX staking; non-custodial perps DEX on zkLink X.",
+  "exclusion_reason": "has_token: APEX already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "suibridge",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/suibridge",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "manta-cedefi",
+  "token_status": "parent_token_trades",
+  "confidence": 1.0,
+  "evidence_url": "https://defillama.com/protocol/manta-cedefi",
+  "evidence_note": "MANTA is Manta Network's chain token, trades ($0.035-0.038, Binance MANTA/USDT, mcap ~$17-18M); CeDeFi is Manta's own yield product on the Manta chain.",
+  "exclusion_reason": "parent_token_trades: MANTA already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "liminal-basis",
+  "token_status": "has_token",
+  "confidence": 0.85,
+  "evidence_url": "https://defillama.com/token/LIMUSD",
+  "evidence_note": "limUSD is Liminal's own yield-bearing stablecoin, price-tracked ($1.05, mcap $2.72M, circ. supply 2.61m, 24h volume $16.51, DefiLlama token page); trades in limUSD/USDC pool on Project X (HyperEVM, $565 liquidity, 30d volume $9.8k). Secondary market is extremely thin - a weak has_token; a governance token could still come.",
+  "exclusion_reason": "has_token: limUSD trades (very thin market)",
+  "is_watchlist": false
+ },
+ {
+  "slug": "chiliz-governance-staking",
+  "token_status": "parent_token_trades",
+  "confidence": 0.9,
+  "evidence_url": "https://defillama.com/protocol/chiliz-governance-staking",
+  "evidence_note": "CHZ trades; staking of the chain token. (Evidence: DefiLlama protocol page + well-established market fact.)",
+  "exclusion_reason": "parent_token_trades: CHZ already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "wtao",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/wtao",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "metric-v1",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/metric-v1",
+  "evidence_note": "Versioned name - house rule; parent protocol token status not separately verified. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: versioned name - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "ring-few",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/ring-few",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "zoo-finance",
+  "token_status": "probable_tokenless",
+  "confidence": 0.7,
+  "evidence_url": "https://daic.capital/ecosystem/berachain/zoo-finance-vaults",
+  "evidence_note": "Structured yield protocol (LVT/LNT, PT/YT splits, ZUSD stablecoin from L-Vault). ZUSD is Zoo's own issued stablecoin, but no secondary-market listing or price found in 27 Nov 2026 research - sits on the receipt side of the stablecoin rule; re-check before ranking high. $10M raised (Dec 2025). FIX 27 Nov 2026 re-check: no CoinGecko listing or secondary-market price found for Zoo ZUSD (ticker collides with GMO Trust's unrelated ZUSD); classification stands under the receipt rule, confidence 0.8->0.7 pending stronger evidence.",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "pacifica-bridge",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/pacifica-bridge",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "lulo",
+  "token_status": "confirmed_tokenless",
+  "confidence": 0.9,
+  "evidence_url": "https://defillama.com/protocol/lulo",
+  "evidence_note": "'Lulo has no token and no DAO' (Solana Compass); 'There's no Lulo token' (Hindenrank). Stablecoin yield aggregator on Solana since Aug 2024; 10% performance fee. TVL has fallen ($100M+ peak to ~$21-28M now).",
+  "exclusion_reason": null,
+  "is_watchlist": false
+ },
+ {
+  "slug": "definity-staked-sol",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/definity-staked-sol",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "bucket-protocol-v2",
+  "token_status": "ambiguous",
+  "confidence": 0.5,
+  "evidence_url": "https://defillama.com/protocol/bucket-protocol-v2",
+  "evidence_note": "Versioned name - house rule; parent protocol token status not separately verified. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "ambiguous: versioned name - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "avant-aveth",
+  "token_status": "has_token",
+  "confidence": 0.85,
+  "evidence_url": "https://defillama.com/protocol/avant-aveth",
+  "evidence_note": "Same protocol as avant-avusd; avETH is Avant's LST; avUSD already trades (89.4M supply).",
+  "exclusion_reason": "has_token: avUSD (same protocol) already trades",
+  "is_watchlist": false
+ },
+ {
+  "slug": "obeliskbtc",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/obeliskbtc",
+  "evidence_note": "Bridge/wrapped category - house rule; wrapped/staked/bridged product of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: bridge/wrapped category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "crypto.com-liquid-staking",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/crypto.com-liquid-staking",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "stakee",
+  "token_status": "wrapped_staked_product",
+  "confidence": 0.95,
+  "evidence_url": "https://defillama.com/protocol/stakee",
+  "evidence_note": "Liquid staking/restaking category - house rule; staked receipt of a token that already trades. Demote to bottom; keep on board per coverage gate.",
+  "exclusion_reason": "wrapped_staked_product: liquid staking/restaking category - house rule",
+  "is_watchlist": false
+ },
+ {
+  "slug": "gmx-solana",
+  "token_status": "parent_token_trades",
+  "confidence": 1.0,
+  "evidence_url": "https://defillama.com/protocol/gmx-solana",
+  "evidence_note": "GMX is GMX's governance token, trades ($8.01, Binance GMX/USDT; mcap figures conflict across aggregators: ~$86M vs $460.84M on Finnhub - use price only, note the conflict); GMX Solana is the same protocol's Solana deployment.",
+  "exclusion_reason": "parent_token_trades: GMX already trades",
+  "is_watchlist": false
+ }
+]
