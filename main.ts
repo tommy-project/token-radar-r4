@@ -1,14 +1,16 @@
-// TOKEN RADAR 01 R4 — radar-6 entry (main.ts, Node 22 stdlib only).
+// TOKEN RADAR 01 R4.1 — radar-6.1 entry (main.ts, Node 22 stdlib only).
 //
 // Reads the sealed snapshot from /input/snapshot.json (or --input <file|dir>), scores the 200
-// classified protocols with the radar-6 model in lib/model.ts, writes the ranked board to
+// classified protocols with the radar-6.1 model in lib/model.ts, writes the ranked board to
 // /output/board.json, writes the dashboard's data to /output/data.js, copies dashboard/ and
 // screenshots/ to /output, and writes /output/dossier.json LAST with the vendored library.
-// Self-checks (any failure exits 1): the board passes the gate shape, the odds training set
-// matches its frozen table, the frozen-constant recompute agrees with the board on all 200
-// rows, the dashboard source stays under the 65,536-byte text cap, and every screenshot is
-// within its 512 KiB cap. No network. No clock (the snapshot's as_of is the only date). No
-// randomness. No chmod of the output root (mkdir recursive only).
+// Rank ranges are computed at runtime by the model's bootstrap (200 resamples, seed
+// 20261127) — no rank-ranges.json ships anymore. Self-checks (any failure exits 1): the
+// board passes the gate shape, the odds training set matches its frozen table, the
+// frozen-constant recompute agrees with the board on all 200 rows, the dashboard source
+// stays under the 65,536-byte text cap, and every screenshot is within its 512 KiB cap.
+// No network. No clock (the snapshot's as_of is the only date). No randomness beyond the
+// seeded bootstrap. No chmod of the output root (mkdir recursive only).
 //
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input ../input/snapshot.json
@@ -19,8 +21,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   DEFAULT_DEPOSIT_USD, FARM_THRESHOLD_PER_HOUR, MODEL_VERSION, ODDS_ABLATION, POOL_SHARE_DEFAULT,
-  VALIDATION, VALUE_ABLATION, VERDICT_SENSITIVITY, boardIssue, buildBoard, dataScript, ledger,
-  parseSnapshot, recomputeMismatches,
+  VALIDATION, VALUE_ABLATION, VERDICT_SENSITIVITY, boardIssue, bootstrapRankRanges, buildBoard,
+  dataScript, ledger, parseSnapshot, recomputeMismatches, tierVerdictCounts,
 } from './lib/model.ts';
 import type { BoardRow, ClassificationEntry } from './lib/model.ts';
 import { buildDossier } from './vendor/makefun-board.ts';
@@ -42,7 +44,7 @@ function arg(name: string, fallback: string): string {
 }
 
 function fail(message: string): never {
-  process.stderr.write(`token radar r4: ${message}\n`);
+  process.stderr.write(`token radar r4.1: ${message}\n`);
   process.exit(1);
 }
 
@@ -63,19 +65,19 @@ const snapshot = (() => {
   }
 })();
 
-// The audit classification (200 entries, retrieval 27 Nov 2026) and the bootstrap rank
-// ranges (200 resamples, seed 20261127) ship as data beside the model, not as code.
-const { classification, rankRanges } = (() => {
+// The audit classification (200 entries, retrieval 27 Nov 2026, R4.1 edits C-1..C-8
+// with C-6 shift-defi REVERTED 27 Nov 2026 per QA Layers A B-1 / C B1)
+// ships as data beside the model. Rank ranges are NOT shipped: the bootstrap in
+// lib/model.ts computes them at runtime (200 resamples, seed 20261127), deterministically.
+const classification = (() => {
   try {
-    return {
-      classification: JSON.parse(readFileSync(join(here, 'lib', 'data', 'classification.json'), 'utf8')) as ClassificationEntry[],
-      rankRanges: JSON.parse(readFileSync(join(here, 'lib', 'data', 'rank-ranges.json'), 'utf8')) as Record<string, readonly [number, number, number]>,
-    };
+    return JSON.parse(readFileSync(join(here, 'lib', 'data', 'classification.json'), 'utf8')) as ClassificationEntry[];
   } catch (err) {
-    return fail(`cannot read classification or rank ranges: ${err instanceof Error ? err.message : String(err)}`);
+    return fail(`cannot read classification: ${err instanceof Error ? err.message : String(err)}`);
   }
 })();
 if (!Array.isArray(classification) || classification.length !== 200) fail(`classification has ${Array.isArray(classification) ? classification.length : 'no'} entries, expected 200`);
+const rankRanges = bootstrapRankRanges(snapshot, classification);
 if (Object.keys(rankRanges).length !== 200) fail(`rank ranges cover ${Object.keys(rankRanges).length} slugs, expected 200`);
 
 const board: BoardRow[] = buildBoard({ snapshot, classification, rankRanges });
@@ -94,7 +96,17 @@ const medianOdds = sortedOdds[Math.floor(sortedOdds.length / 2)]!;
 const farmCount = eligible.filter((r) => r.verdict === 'FARM').length;
 const thinCount = eligible.filter((r) => r.verdict === 'THIN').length;
 const skipCount = eligible.filter((r) => r.verdict === 'SKIP').length;
-const bestFarm = eligible.filter((r) => r.verdict === 'FARM').sort((a, b) => b.net_per_hour_usd - a.net_per_hour_usd)[0]!;
+// R4.1: the dual gate leaves FARM at 0 at $20,000/10% — bestFarm may be undefined, and the
+// dashboard must say so honestly instead of crashing. Best THIN is the fallback headline.
+const bestFarm = eligible.filter((r) => r.verdict === 'FARM').sort((a, b) => b.net_per_hour_usd - a.net_per_hour_usd)[0];
+const bestThin = eligible.filter((r) => r.verdict === 'THIN').sort((a, b) => b.net_per_hour_usd - a.net_per_hour_usd)[0];
+// Farm verdicts at three deposit tiers, recomputed live (P2 transparency: the $20k headline
+// count is 0, but the economics at $5k/$50k are shown beside it, never hidden).
+const verdictTiers = [5000, 20000, 50000].map((deposit) => ({ deposit, ...tierVerdictCounts(snapshot, classification, deposit, POOL_SHARE_DEFAULT) }));
+const tierRow20k = verdictTiers.find((t) => t.deposit === DEFAULT_DEPOSIT_USD)!;
+if (tierRow20k.farm !== farmCount || tierRow20k.thin !== thinCount || tierRow20k.skip !== skipCount) {
+  fail(`tier recount at $${DEFAULT_DEPOSIT_USD} (${tierRow20k.farm}/${tierRow20k.thin}/${tierRow20k.skip}) disagrees with the board (${farmCount}/${thinCount}/${skipCount})`);
+}
 const boardJsonText = `${JSON.stringify({ rows: board.map(({ plan, ...rest }) => rest) })}\n`;
 const boardSha = createHash('sha256').update(boardJsonText).digest('hex');
 
@@ -122,7 +134,7 @@ if (dashBytes > DASHBOARD_MAX_BYTES) fail(`dashboard source is ${dashBytes} byte
 // data.js. The sealed board total in app.js must equal the total computed here, or the build
 // stops: a stale literal is worse than a missing one.
 const appJs = readFileSync(join(dashDir, 'app.js'), 'utf8');
-for (const literal of ['84.6', '69.0', '60.8', '0.2001', '0.2292', '50.0', '78.4']) {
+for (const literal of ['84.6', '69.0', '60.8', '0.1657', '0.2305', '50.0', '78.4']) {
   if (!appJs.includes(literal)) fail(`dashboard/app.js is missing validation literal ${literal}`);
 }
 const sealedTotal = /totalExpectedUsd:\s*(\d+)/.exec(appJs);
@@ -152,8 +164,11 @@ const radar = {
   farm_count: farmCount,
   thin_count: thinCount,
   skip_count: skipCount,
-  best_farm_slug: bestFarm.slug,
-  best_farm_net_per_hour: bestFarm.net_per_hour_usd,
+  best_farm_slug: bestFarm?.slug ?? null,
+  best_farm_net_per_hour: bestFarm?.net_per_hour_usd ?? null,
+  best_thin_slug: bestThin?.slug ?? null,
+  best_thin_net_per_hour: bestThin?.net_per_hour_usd ?? null,
+  verdict_tiers: verdictTiers,
   board_sha256: boardSha.slice(0, 16),
   recompute_mismatches: recomputeBad,
   ledger: ledger(snapshot, board),
@@ -187,7 +202,13 @@ for (const name of shotNames) {
 }
 
 // ---- write outputs (mkdir recursive only; never chmod the output root) ----
-mkdirSync(out, { recursive: true });
+// FIX 27 Nov 2026 (QA Layer C M1): an unwritable output dir used to die with a raw
+// uncaught stack trace; it now fails with the clean `token radar r4.1:` prefix.
+try {
+  mkdirSync(out, { recursive: true });
+} catch (err) {
+  fail(`cannot create output dir ${out}: ${err instanceof Error ? err.message : String(err)}`);
+}
 writeFileSync(join(out, 'board.json'), boardJsonText);
 writeFileSync(join(out, 'data.js'), dataScript(radar));
 
@@ -217,8 +238,8 @@ try {
 }
 
 process.stdout.write(
-  `token radar r4 (${MODEL_VERSION}): ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ${board.length} rows (${eligible.length} eligible, ${board.length - eligible.length} demoted)\n` +
-    `token radar r4: total expected value $${totalExpected.toLocaleString('en-US')} (eligible), median odds ${(medianOdds * 100).toFixed(1)}%, verdicts FARM ${farmCount} / THIN ${thinCount} / SKIP ${skipCount}\n` +
-    `token radar r4: recompute ${board.length - recomputeBad}/${board.length} rows agree, board sha256 ${boardSha.slice(0, 16)}, dashboard ${dashBytes} bytes, screenshots ${shots.length}\n` +
-    `token radar r4: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ${join(out, 'dashboard')}, ${join(out, 'screenshots')} and ${join(out, 'dossier.json')}\n`,
+  `token radar r4.1 (${MODEL_VERSION}): ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ${board.length} rows (${eligible.length} eligible, ${board.length - eligible.length} demoted)\n` +
+    `token radar r4.1: total expected value $${totalExpected.toLocaleString('en-US')} (eligible), median odds ${(medianOdds * 100).toFixed(1)}%, verdicts FARM ${farmCount} / THIN ${thinCount} / SKIP ${skipCount}\n` +
+    `token radar r4.1: recompute ${board.length - recomputeBad}/${board.length} rows agree, board sha256 ${boardSha.slice(0, 16)}, dashboard ${dashBytes} bytes, screenshots ${shots.length}\n` +
+    `token radar r4.1: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ${join(out, 'dashboard')}, ${join(out, 'screenshots')} and ${join(out, 'dossier.json')}\n`,
 );
