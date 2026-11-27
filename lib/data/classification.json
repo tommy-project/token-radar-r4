@@ -22,8 +22,8 @@
   "token_status": "probable_tokenless",
   "confidence": 0.8,
   "evidence_url": "https://pwn.watch/t/b14g",
-  "evidence_note": "No native token found; Bitcoin dual-staking on Core. Exploit 31 Oct 2026: ~97M CORE drained (~$1.47M) via zero-value withdrawal bug; contracts paused; ~70% recovered via Core hard fork 2 Nov 2026; 9M CORE frozen by exchanges. Demote on security grounds. FIX 27 Nov 2026: demotion actioned - ranked #9 with a deposit plan that never mentioned the exploit; excluded from FARM/THIN deposit recommendations until the post-mortem is published.",
-  "exclusion_reason": "security: 31 Oct 2026 exploit - 97M CORE (~$1.47M) drained via zero-value withdrawal bug; contracts paused; post-mortem pending - demoted on security grounds",
+  "evidence_note": "No native token found; Bitcoin dual-staking on Core. Exploit 31 Oct 2026: ~97M CORE drained (~$1.47M) via zero-value withdrawal bug; contracts paused; ~70% recovered via Core hard fork 2 Nov 2026; 9M CORE frozen by exchanges. Demote on security grounds. FIX 27 Nov 2026: demotion actioned - ranked #9 with a deposit plan that never mentioned the exploit; excluded from FARM/THIN deposit recommendations until the post-mortem is published. R4.1 27 Nov 2026: post-mortem published ~8 Nov 2026 (Odaily; Coinranking) — 68.15M CORE recovered via 2 Nov hard fork, ~12M frozen by exchanges, repayment planned within 5-7 days per the 8 Nov post-mortem, remainder from 50% of future Core staking revenue; completion unverified as of 27 Nov 2026. Fix (reject zero/invalid withdrawals + anomaly alerts) planned, deployment unverified. Demotion STANDS.",
+  "exclusion_reason": "security: 31 Oct 2026 exploit - 97M CORE (~$1.47M) drained via zero-value withdrawal bug; contracts paused; post-mortem published ~8 Nov 2026, 68.15M CORE (70.2%) recovered via Core hard fork, repayment planned within 5-7 days per the 8 Nov post-mortem (completion unverified as of 27 Nov 2026), fix deployment unverified - demoted on security grounds",
   "is_watchlist": true
  },
  {
@@ -200,9 +200,9 @@
  {
   "slug": "nonce-capital",
   "token_status": "probable_tokenless",
-  "confidence": 0.85,
+  "confidence": 0.9,
   "evidence_url": "https://defillama.com/protocol/nonce-capital",
-  "evidence_note": "No token found; curator of ether.fi Liquid vaults + Midas funds; listed Sep 2026, $514M TVL; overlaps Veda's ether.fi Liquid TVL. FIX 27 Nov 2026: re-search returned no explicit 'no token' statement; downgraded confirmed 0.90 -> probable 0.85 pending re-verification.",
+  "evidence_note": "No token found; curator of ether.fi Liquid vaults + Midas funds; listed Sep 2026, $514M TVL; overlaps Veda's ether.fi Liquid TVL. FIX 27 Nov 2026: re-search returned no explicit 'no token' statement; downgraded confirmed 0.90 -> probable 0.85 pending re-verification. R4.1 27 Nov 2026: second sources — DefiLlama Token field \"—\" (Tradexus mirror); 0xzx \"no token yet\"; CryptonEquity Confirmed pre-TGE; agensi.io radar (20 Nov 2026 snapshot) ranks Nonce #4 no-token. No token announcement found.",
   "exclusion_reason": null,
   "is_watchlist": true
  },
@@ -272,9 +272,9 @@
  {
   "slug": "steakhouse-financial",
   "token_status": "confirmed_tokenless",
-  "confidence": 0.85,
+  "confidence": 0.9,
   "evidence_url": "https://dappsatlas.com/dapp/steakhouse-financial",
-  "evidence_note": "No token (dappsatlas: 'Steakhouse has no token according to DefiLlama... No native token exists'). Morpho curator incl. Coinbase vaults; largest watchlist TVL $2.75B. bbq* vault shares are ERC-4626 receipts, not protocol tokens. FIX 27 Nov 2026: confidence 0.90+ -> 0.85 - verdict rested on a single dappsatlas.com page; second independent source outstanding.",
+  "evidence_note": "No token (dappsatlas: 'Steakhouse has no token according to DefiLlama... No native token exists'). Morpho curator incl. Coinbase vaults; largest watchlist TVL $2.75B. bbq* vault shares are ERC-4626 receipts, not protocol tokens. FIX 27 Nov 2026: confidence 0.90+ -> 0.85 - verdict rested on a single dappsatlas.com page; second independent source outstanding. R4.1 27 Nov 2026: second source — agensi.io radar (20 Nov 2026 snapshot) ranks Steakhouse #1 no-token. FIX 27 Nov 2026 (QA Layer A m-5): the web3wagmi Gauntlet-guide comparison table ('Steakhouse Token: None') could NOT be independently re-fetched on 27 Nov 2026 and is no longer cited as corroboration; the 0.90 confidence rests on dappsatlas + the agensi.io ranking.",
   "exclusion_reason": null,
   "is_watchlist": true
  },
@@ -299,9 +299,9 @@
  {
   "slug": "tulipa-capital",
   "token_status": "confirmed_tokenless",
-  "confidence": 0.85,
+  "confidence": 0.9,
   "evidence_url": "https://dappsatlas.com/dapp/tulipa-capital",
-  "evidence_note": "Explicit 'No token' (dappsatlas: 'DefiLlama shows no token for Tulipa Capital, and the project does not mention one'). Curator on Lagoon; vault receipt tulipaUSDC; overlaps Lagoon TVL. FIX 27 Nov 2026: confidence 0.90+ -> 0.85 - verdict rested on a single dappsatlas.com page; second independent source outstanding.",
+  "evidence_note": "Explicit 'No token' (dappsatlas: 'DefiLlama shows no token for Tulipa Capital, and the project does not mention one'). Curator on Lagoon; vault receipt tulipaUSDC; overlaps Lagoon TVL. FIX 27 Nov 2026: confidence 0.90+ -> 0.85 - verdict rested on a single dappsatlas.com page; second independent source outstanding. R4.1 27 Nov 2026: second source — skybitcoins review (updated 8 Nov 2026), key-facts table \"Token: No token listed\". Single-source gap closed. Curates on Lagoon (tulipaUSDC) — TVL overlaps Lagoon.",
   "exclusion_reason": null,
   "is_watchlist": true
  },
@@ -983,9 +983,9 @@
  {
   "slug": "stellar-defi-hub",
   "token_status": "probable_tokenless",
-  "confidence": 0.8,
+  "confidence": 0.85,
   "evidence_url": "https://cryptonist.co/data/protocols/stellar-defi-hub/",
-  "evidence_note": "Stellar vault platform, listed 2026-08-14, $46-83M TVL (volatile, -59% 30d then +30% 7d - data noisy), no token evidence; MCap '-' on AlphaGrowth. Third-party vault platform on Stellar, NOT the chain's own product, so not parent_token_trades despite XLM trading.",
+  "evidence_note": "Stellar vault platform, listed 2026-08-14, $46-83M TVL (volatile, -59% 30d then +30% 7d - data noisy), no token evidence; MCap '-' on AlphaGrowth. Third-party vault platform on Stellar, NOT the chain's own product, so not parent_token_trades despite XLM trading. R4.1 27 Nov 2026: ClearBreaks pre-token radar lists Stellar DeFi Hub as tokenless. OVERLAP: DefiLlama labels it \"Part of Sentora\" — its vaults are Sentora-curated via Ultrastellar's interface; TVL overlaps sentora-curator.",
   "exclusion_reason": null,
   "is_watchlist": false
  },
@@ -1190,9 +1190,9 @@
  {
   "slug": "current",
   "token_status": "probable_tokenless",
-  "confidence": 0.8,
+  "confidence": 0.85,
   "evidence_url": "https://defillama.com/protocol/current",
-  "evidence_note": "Sui lending protocol (current.finance), flash-loan looping up to 9x; no token evidence found in search; weaker confidence - no explicit 'no token' statement found.",
+  "evidence_note": "Sui lending protocol (current.finance), flash-loan looping up to 9x; no token evidence found in search; weaker confidence - no explicit 'no token' statement found. R4.1 27 Nov 2026: second source — AlphaGrowth Sui table (26 Nov 2026): Current $49.10M TVL, MCap \"—\", while peers show tokens (Suilend SEND $4.01M).",
   "exclusion_reason": null,
   "is_watchlist": false
  },
@@ -1219,7 +1219,7 @@
   "token_status": "ambiguous",
   "confidence": 0.5,
   "evidence_url": "https://defillama.com/protocol/shift-defi",
-  "evidence_note": "Name collision: 'Shift Protocol' (perp-DEX yield vaults on Arbitrum/Ethereum/Base, no token named) vs 'SHIFT' RWA protocol (shiftrwa.xyz, docs name SHFT as future governance token) vs unrelated Solana meme SHIFT tokens. Plus the snapshot's +4,448.47% 7d change is an extreme outlier. Do not rank high; verify identity before model use.",
+  "evidence_note": "Name collision: 'Shift Protocol' (perp-DEX yield vaults on Arbitrum/Ethereum/Base, no token named) vs 'SHIFT' RWA protocol (shiftrwa.xyz, docs name SHFT as future governance token) vs unrelated Solana meme SHIFT tokens. Plus the snapshot's +4,448.47% 7d change is an extreme outlier. Do not rank high; verify identity before model use. R4.1 FIX 27 Nov 2026 (QA Layers A B-1 / C B1): C-6 REVERTED — the airdropstop SHFT evidence describes the Solana RWA protocol, not this Ethereum DefiLlama slug (shiftdefi.com); promotion to probable_tokenless was a misattribution.",
   "exclusion_reason": "ambiguous: name collision + 4,448% 7d outlier",
   "is_watchlist": false
  },
@@ -1333,11 +1333,11 @@
  },
  {
   "slug": "niza",
-  "token_status": "ambiguous",
-  "confidence": 0.5,
-  "evidence_url": "https://defillama.com/protocol/niza",
-  "evidence_note": "CEX category - house rule; token status not independently verified, irrelevant to eligibility. Demote to bottom; keep on board per coverage gate.",
-  "exclusion_reason": "ambiguous: CEX category - house rule",
+  "token_status": "has_token",
+  "confidence": 0.9,
+  "evidence_url": "https://coinranking.com/coin/GHnRGMyuN+niza-niza/about",
+  "evidence_note": "DefiLlama \"niza\" is the Niza.io CEX (reserves $37.5M, category CEX). NIZA is its native exchange token, smart contract deployed Oct 2023; trading was suspended 16 Nov 2026 23:00 UTC for the Solana migration (window 19 Nov 2026-27 Feb 2027, new contract 2HeRvxF8JJdog85uBvCpJZkJqrMb5y4VBY3zrzxJdEbD, 1,000:1 ratio). R4.1 27 Nov 2026 — house-rule \"not independently verified\" no longer holds. FIX 27 Nov 2026 (QA Layer A m-2): 'already trades' corrected — trading is suspended during the migration, not live.",
+  "exclusion_reason": "has_token: NIZA already trades (native exchange token, deployed Oct 2023; trading suspended 16 Nov 2026 during the Solana migration, window to 27 Feb 2027)",
   "is_watchlist": false
  },
  {
